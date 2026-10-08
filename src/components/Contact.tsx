@@ -109,7 +109,7 @@ export function Contact() {
             }}
           >
             <a
-              href="mailto:hello@example.com?subject=Hello%20from%20portfolio"
+              href="mailto:sareyussif63@gmail.com?subject=Hello%20from%20portfolio"
               data-magnetic
               data-ripple
               data-cursor-label="email me"

@@ -203,6 +203,85 @@ export default function ProPage() {
             </p>
           </section>
 
+          {/* Education */}
+          <section id="education" style={{ marginBottom: "clamp(4rem, 8vw, 8rem)" }}>
+            <div style={{ display: "grid", gap: "0.9rem", marginBottom: "clamp(2rem, 4vw, 3rem)" }}>
+              <span
+                style={{
+                  fontFamily: "var(--font-dm-mono)",
+                  fontSize: "0.7rem",
+                  letterSpacing: "0.2em",
+                  textTransform: "uppercase",
+                  color: "color-mix(in srgb, var(--paper) 54%, transparent)",
+                }}
+              >
+                02 / Education
+              </span>
+              <h2
+                style={{
+                  margin: 0,
+                  fontFamily: "var(--font-archivo-black)",
+                  fontSize: "clamp(2.25rem, 7vw, 5.5rem)",
+                  lineHeight: 0.86,
+                  letterSpacing: "-0.035em",
+                  textTransform: "uppercase",
+                }}
+              >
+                Schooled
+                <br />
+                <span style={{ color: "var(--red)" }}>Here</span>
+              </h2>
+            </div>
+            <div
+              style={{
+                display: "grid",
+                gridTemplateColumns: "clamp(5.5rem, 14vw, 10rem) minmax(0, 1fr)",
+                columnGap: "clamp(1rem, 2.5vw, 2.25rem)",
+                alignItems: "start",
+              }}
+            >
+              <p
+                style={{
+                  fontFamily: "var(--font-dm-mono)",
+                  fontSize: "0.68rem",
+                  lineHeight: 1.5,
+                  letterSpacing: "0.14em",
+                  textTransform: "uppercase",
+                  color: "color-mix(in srgb, var(--paper) 54%, transparent)",
+                }}
+              >
+                <span style={{ color: "var(--red)" }}>2025 — 2028</span>
+                <span> · Expected</span>
+              </p>
+              <div style={{ display: "grid", gap: "0.85rem" }}>
+                <h3
+                  style={{
+                    margin: 0,
+                    fontFamily: "var(--font-archivo-black)",
+                    fontSize: "clamp(1.35rem, 3.2vw, 2.35rem)",
+                    lineHeight: 0.98,
+                    letterSpacing: "-0.025em",
+                    textTransform: "uppercase",
+                    color: "var(--paper)",
+                  }}
+                >
+                  HND Computer Science
+                </h3>
+                <p
+                  style={{
+                    maxWidth: "52ch",
+                    margin: 0,
+                    fontSize: "0.95rem",
+                    lineHeight: 1.6,
+                    color: "color-mix(in srgb, var(--paper) 54%, transparent)",
+                  }}
+                >
+                  Accra Technical University, Accra — Ghana.
+                </p>
+              </div>
+            </div>
+          </section>
+
           {/* Selected Work */}
           <section id="selected-work" style={{ marginBottom: "clamp(4rem, 8vw, 8rem)" }}>
             <header
@@ -419,6 +498,124 @@ export default function ProPage() {
               display: "grid",
               gap: "clamp(2.25rem, 5vw, 3.5rem)",
             }}>
+              <li style={{
+                position: "relative",
+                display: "grid",
+                gridTemplateColumns: "clamp(5.5rem, 14vw, 10rem) minmax(0, 1fr)",
+                columnGap: "clamp(1rem, 2.5vw, 2.25rem)",
+                alignItems: "start",
+              }}>
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    left: "clamp(5.5rem, 14vw, 10rem)",
+                    top: "0.3rem",
+                    width: "9px",
+                    height: "9px",
+                    marginLeft: "-4.5px",
+                    background: "var(--night)",
+                    border: "1px solid var(--red)",
+                  }}
+                />
+                <p style={{
+                  fontFamily: "var(--font-dm-mono)",
+                  fontSize: "0.68rem",
+                  lineHeight: 1.5,
+                  letterSpacing: "0.14em",
+                  textTransform: "uppercase",
+                  color: "color-mix(in srgb, var(--paper) 54%, transparent)",
+                }}>
+                  <span style={{ color: "var(--red)" }}>2026</span>
+                  <span> — Intern</span>
+                </p>
+                <div style={{ display: "grid", gap: "0.85rem" }}>
+                  <h3
+                    style={{
+                      margin: 0,
+                      fontFamily: "var(--font-archivo-black)",
+                      fontSize: "clamp(1.35rem, 3.2vw, 2.35rem)",
+                      lineHeight: 0.98,
+                      letterSpacing: "-0.025em",
+                      textTransform: "uppercase",
+                      color: "var(--paper)",
+                    }}
+                  >
+                    Software Intern
+                  </h3>
+                  <p
+                    style={{
+                      maxWidth: "52ch",
+                      margin: 0,
+                      fontSize: "0.95rem",
+                      lineHeight: 1.6,
+                      color: "color-mix(in srgb, var(--paper) 54%, transparent)",
+                    }}
+                  >
+                    Revelo Integrities Technology, Accra — Aug to Oct 2026. Building internal engineering tools; project details confidential under NDA.
+                  </p>
+                </div>
+              </li>
+
+              <li style={{
+                position: "relative",
+                display: "grid",
+                gridTemplateColumns: "clamp(5.5rem, 14vw, 10rem) minmax(0, 1fr)",
+                columnGap: "clamp(1rem, 2.5vw, 2.25rem)",
+                alignItems: "start",
+              }}>
+                <span
+                  aria-hidden="true"
+                  style={{
+                    position: "absolute",
+                    left: "clamp(5.5rem, 14vw, 10rem)",
+                    top: "0.3rem",
+                    width: "9px",
+                    height: "9px",
+                    marginLeft: "-4.5px",
+                    background: "var(--night)",
+                    border: "1px solid var(--red)",
+                  }}
+                />
+                <p style={{
+                  fontFamily: "var(--font-dm-mono)",
+                  fontSize: "0.68rem",
+                  lineHeight: 1.5,
+                  letterSpacing: "0.14em",
+                  textTransform: "uppercase",
+                  color: "color-mix(in srgb, var(--paper) 54%, transparent)",
+                }}>
+                  <span style={{ color: "var(--red)" }}>2024 — 2025</span>
+                  <span> · Ghana</span>
+                </p>
+                <div style={{ display: "grid", gap: "0.85rem" }}>
+                  <h3
+                    style={{
+                      margin: 0,
+                      fontFamily: "var(--font-archivo-black)",
+                      fontSize: "clamp(1.35rem, 3.2vw, 2.35rem)",
+                      lineHeight: 0.98,
+                      letterSpacing: "-0.025em",
+                      textTransform: "uppercase",
+                      color: "var(--paper)",
+                    }}
+                  >
+                    AI Data Annotator
+                  </h3>
+                  <p
+                    style={{
+                      maxWidth: "52ch",
+                      margin: 0,
+                      fontSize: "0.95rem",
+                      lineHeight: 1.6,
+                      color: "color-mix(in srgb, var(--paper) 54%, transparent)",
+                    }}
+                  >
+                    Datamaker Ghana, Jun 2024 to Dec 2025. Bounding boxes, segmentation, and difficult PCD 3D labelling for ML training data — certified.
+                  </p>
+                </div>
+              </li>
+
               <li style={{
                 position: "relative",
                 display: "grid",
@@ -847,28 +1044,43 @@ export default function ProPage() {
 
           {/* Skills Groups */}
           <SkillsGroup
-            title="Frontend"
+            title="Languages"
+            items={[
+              { name: "TypeScript" },
+              { name: "JavaScript" },
+              { name: "Python" },
+              { name: "C" },
+            ]}
+          />
+          <SkillsGroup
+            title="Frameworks"
             items={[
               { name: "React" },
               { name: "Next.js" },
-              { name: "TypeScript" },
               { name: "Tailwind CSS" },
-            ]}
-          />
-          <SkillsGroup
-            title="Motion"
-            items={[
               { name: "GSAP" },
-              { name: "ScrollTrigger" },
-              { name: "CSS Animations" },
             ]}
           />
           <SkillsGroup
-            title="Systems"
+            title="Tools"
             items={[
-              { name: "C" },
-              { name: "Python" },
+              { name: "Git" },
               { name: "Bash" },
+              { name: "GitHub" },
+            ]}
+          />
+          <SkillsGroup
+            title="Data & AI"
+            items={[
+              { name: "Bounding Box" },
+              { name: "Segmentation" },
+              { name: "3D Point Cloud" },
+            ]}
+          />
+          <SkillsGroup
+            title="Certifications"
+            items={[
+              { name: "Certified Data Labeling Specialist — Datamaker (2023)" },
             ]}
           />
         </main>

@@ -44,7 +44,7 @@ interface GitHubApiRepo {
 export const staticProfile: GitHubProfile = {
   username: "lonely-v3n1x",
   url: "https://github.com/lonely-v3n1x",
-  bio: "Just a youth from Africa who is extremely interested in Tech",
+  bio: "Frontend developer in Accra, Ghana — React, Next.js and TypeScript. HND Computer Science (ATU).",
   publicRepos: 34,
   followers: 24,
   avatarUrl: "https://avatars.githubusercontent.com/u/48265597?v=4",
