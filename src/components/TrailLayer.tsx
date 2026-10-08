@@ -32,30 +32,55 @@ export default function TrailLayer() {
     let w = 0;
     let h = 0;
     let dpr = 1;
+    let scale = 1;
+    let unitX = 1;
+    let unitY = 1;
+    let rectL = 0;
+    let rectT = 0;
     let frame = 0;
     const trails = new Map<number, TrailPoint[]>();
 
-    // Touch coords are visual-viewport relative; the canvas spans the
-    // layout viewport. Map live or trails drift when chrome shows/hides.
-    const toCanvas = (clientX: number, clientY: number): { x: number; y: number } => {
-      const vv = window.visualViewport;
-      if (!vv) return { x: clientX, y: clientY };
-      return {
-        x: vv.offsetLeft + clientX * vv.scale,
-        y: vv.offsetTop + clientY * vv.scale,
-      };
+    // Map event client coords into canvas backing-store pixels via the
+    // canvas's MEASURED rect. clientX/Y and a fixed canvas already share a
+    // coordinate space, so re-applying visualViewport.scale here (as before)
+    // double-counts zoom and throws the trail off the pointer. Measuring the
+    // rect self-calibrates under page zoom, pinch zoom, and display scaling.
+    const measure = (): void => {
+      const rect = canvas.getBoundingClientRect();
+      rectL = rect.left;
+      rectT = rect.top;
+      unitX = rect.width > 0 ? canvas.width / rect.width : dpr * scale;
+      unitY = rect.height > 0 ? canvas.height / rect.height : dpr * scale;
     };
 
+    const toCanvas = (clientX: number, clientY: number): { x: number; y: number } => ({
+      x: (clientX - rectL) * unitX,
+      y: (clientY - rectT) * unitY,
+    });
+
     const resize = (): void => {
+      const vv = window.visualViewport;
+      const nextScale = vv?.scale ?? 1;
       const nextDpr = Math.min(window.devicePixelRatio || 1, DPR_CAP);
       const nextW = window.innerWidth;
       const nextH = window.innerHeight;
-      if (nextW === w && nextH === h && nextDpr === dpr && canvas.width > 0) return;
+      if (
+        nextW === w &&
+        nextH === h &&
+        nextDpr === dpr &&
+        nextScale === scale &&
+        canvas.width > 0
+      ) {
+        measure();
+        return;
+      }
       dpr = nextDpr;
+      scale = nextScale;
       w = nextW;
       h = nextH;
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
+      canvas.width = Math.round(w * dpr * scale);
+      canvas.height = Math.round(h * dpr * scale);
+      measure();
     };
 
     const push = (id: number, x: number, y: number): void => {
@@ -69,11 +94,14 @@ export default function TrailLayer() {
     };
 
     const draw = (time: number): void => {
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      ctx.clearRect(0, 0, w, h);
+      // Points are already in backing-store pixels (see toCanvas), so draw
+      // with an identity transform over the full backing store.
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
       ctx.globalCompositeOperation = "lighter";
       ctx.strokeStyle = acid;
       ctx.lineCap = "round";
+      const unit = (unitX + unitY) / 2;
       for (const points of trails.values()) {
         for (let i = 1; i < points.length; i += 1) {
           const prev = points[i - 1];
@@ -82,7 +110,7 @@ export default function TrailLayer() {
           const age = (time - curr.t) / TRAIL_LIFE;
           if (age >= 1) continue;
           ctx.globalAlpha = (1 - age) * 0.6;
-          ctx.lineWidth = 1.2 + (1 - age) * 2.8;
+          ctx.lineWidth = (1.2 + (1 - age) * 2.8) * unit;
           ctx.beginPath();
           ctx.moveTo(prev.x, prev.y);
           ctx.lineTo(curr.x, curr.y);
@@ -134,7 +162,10 @@ export default function TrailLayer() {
 
     resize();
     frame = requestAnimationFrame(tick);
+    const vv = window.visualViewport;
     window.addEventListener("resize", resize);
+    vv?.addEventListener("resize", resize);
+    vv?.addEventListener("scroll", resize);
     window.addEventListener("touchstart", onTouchStart, { passive: true });
     window.addEventListener("touchmove", onTouchMove, { passive: true });
     window.addEventListener("touchend", onTouchEnd, { passive: true });
@@ -147,6 +178,8 @@ export default function TrailLayer() {
       frame = 0;
       trails.clear();
       window.removeEventListener("resize", resize);
+      vv?.removeEventListener("resize", resize);
+      vv?.removeEventListener("scroll", resize);
       window.removeEventListener("touchstart", onTouchStart);
       window.removeEventListener("touchmove", onTouchMove);
       window.removeEventListener("touchend", onTouchEnd);
