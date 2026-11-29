@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Yussif Sare — Full-Stack & Systems Engineer";
+export const alt = "Yussif Sare — Frontend Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -82,16 +82,16 @@ export default function OpengraphImage() {
         >
           Yussif Sare
         </span>
-          <span
+        <span
           style={{
             fontFamily: "monospace",
             fontSize: 26,
-            letterSpacing: "0.34em",
+            letterSpacing: "0.42em",
             textTransform: "uppercase",
             color: ACID,
           }}
         >
-          Full-Stack &amp; Systems Engineer
+          Frontend Developer
         </span>
       </div>
 
@@ -105,7 +105,7 @@ export default function OpengraphImage() {
         }}
       >
         <span style={{ fontSize: 24, opacity: 0.72, maxWidth: "70%" }}>
-          Web × Systems — Next.js, Cloudflare Workers, C99 &amp; WASM.
+          Interfaces with weight, motion and intent.
         </span>
         <span
           style={{

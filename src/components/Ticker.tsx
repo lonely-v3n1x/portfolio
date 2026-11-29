@@ -1,12 +1,21 @@
-import { TICKER_ITEMS } from "@/data/portfolio";
+const ITEMS = [
+  "GSAP",
+  "React",
+  "Next.js",
+  "Three.js",
+  "ScrollTrigger",
+  "Accra / GH",
+  "Open to work",
+] as const;
 
-export default function Ticker({ paused = false }: { paused?: boolean }) {
+export default function Ticker() {
   return (
     <div className="ticker">
-      <span className="sr-only">{TICKER_ITEMS.join(", ")}</span>
-      <div className={`ticker__track${paused ? " is-paused" : ""}`} aria-hidden="true">
+      <span className="ticker__sr">{ITEMS.join(", ")}</span>
+
+      <div className="ticker__track" aria-hidden="true">
         {[0, 1].map((copy) =>
-          TICKER_ITEMS.map((item) => (
+          ITEMS.map((item) => (
             <span className="ticker__item" key={`${copy}-${item}`}>
               {item}
               <span className="ticker__star">✳</span>

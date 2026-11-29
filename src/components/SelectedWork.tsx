@@ -1,189 +1,584 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import Image from "next/image";
-import { PROJECTS, type Project, type ProjectCategory } from "@/data/portfolio";
-import { gsap, isReducedMotion, useGSAP } from "@/lib/motion";
+import { getGitHubData, selectedWorkRepos } from "@/data/github";
+import type { SelectedWorkRepo } from "@/data/github";
+import { gsap, shouldAnimate, useGSAP } from "@/lib/animations";
+import { useWipeReveals } from "./motion";
 
-const CATEGORIES: Array<"All" | ProjectCategory> = ["All", "Production", "Systems", "CLI & IoT"];
+const MUTED = "color-mix(in srgb, var(--paper) 54%, transparent)";
+const FAINT = "color-mix(in srgb, var(--paper) 32%, transparent)";
+const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
-function PreviewCard({ project, visible }: { project: Project | null; visible: boolean }) {
+const LANGUAGE_TONE: Record<string, string> = {
+  Python: "var(--cobalt)",
+  Java: "var(--red)",
+  C: "var(--acid)",
+  PHP: "var(--paper)",
+};
+
+function toneFor(language: string): string {
+  return LANGUAGE_TONE[language] ?? "var(--line)";
+}
+
+const sectionStyle: CSSProperties = {
+  position: "relative",
+  padding: "clamp(4.5rem, 10vw, 8rem) clamp(1.25rem, 5vw, 4rem)",
+  background: "var(--night)",
+  color: "var(--paper)",
+  borderTop: "1px solid var(--line)",
+};
+
+const labelStyle: CSSProperties = {
+  fontFamily: "var(--font-dm-mono)",
+  fontSize: "0.7rem",
+  letterSpacing: "0.2em",
+  textTransform: "uppercase",
+  color: MUTED,
+};
+
+const listStyle: CSSProperties = { listStyle: "none", margin: 0, padding: 0 };
+
+interface WorkRowProps {
+  repo: SelectedWorkRepo;
+  stars: number;
+  isActive: boolean;
+  onActivate: (rank: number | null) => void;
+  onExpand: (repo: SelectedWorkRepo) => void;
+}
+
+function WorkRow({ repo, stars, isActive, onActivate, onExpand }: WorkRowProps) {
+  return (
+    <li
+      className="work-row"
+      onMouseEnter={() => onActivate(repo.rank)}
+      onMouseLeave={() => onActivate(null)}
+      onFocus={() => onActivate(repo.rank)}
+      onBlur={() => onActivate(null)}
+      style={{
+        position: "relative",
+        borderBottom: "1px solid var(--line)",
+        background: isActive
+          ? "linear-gradient(90deg, color-mix(in srgb, var(--red) 16%, transparent), transparent 62%)"
+          : "transparent",
+        transition: `background 320ms ${EASE}`,
+      }}
+    >
+      <span
+        aria-hidden="true"
+        style={{
+          position: "absolute",
+          left: 0,
+          top: 0,
+          bottom: 0,
+          width: "3px",
+          background: isActive ? "var(--red)" : "transparent",
+          transition: `background 320ms ${EASE}`,
+        }}
+      />
+      <a
+        href={repo.url}
+        target="_blank"
+        rel="noreferrer"
+        data-cursor-label="view"
+        onClick={(event) => {
+          if (window.matchMedia("(pointer: coarse)").matches) {
+            event.preventDefault();
+            onExpand(repo);
+          }
+        }}
+        style={{
+          display: "grid",
+          gridTemplateColumns: "3rem minmax(0, 1fr) 2.75rem",
+          gap: "clamp(0.75rem, 2vw, 2rem)",
+          alignItems: "start",
+          padding: "clamp(1.25rem, 2.6vw, 2rem) 0 clamp(1.25rem, 2.6vw, 2rem) clamp(0.75rem, 1.6vw, 1.25rem)",
+        }}
+      >
+        <span
+          style={{
+            fontFamily: "var(--font-dm-mono)",
+            fontSize: "0.8rem",
+            letterSpacing: "0.1em",
+            color: isActive ? "var(--red)" : FAINT,
+            transition: `color 260ms ${EASE}`,
+          }}
+        >
+          {String(repo.rank).padStart(2, "0")}
+        </span>
+
+        <span style={{ display: "grid", gap: "0.6rem" }}>
+          <span style={{ ...labelStyle, color: isActive ? "var(--acid)" : "var(--cobalt)" }}>
+            {repo.genre}
+          </span>
+
+          <span
+            style={{
+              fontFamily: "var(--font-archivo-black)",
+              fontSize: "clamp(1.4rem, 3.4vw, 2.5rem)",
+              lineHeight: 0.95,
+              letterSpacing: "-0.02em",
+              textTransform: "uppercase",
+              color: "var(--paper)",
+              transition: `color 260ms ${EASE}`,
+            }}
+          >
+            {repo.name}
+          </span>
+
+          <span
+            style={{
+              maxWidth: "48ch",
+              fontSize: "0.95rem",
+              lineHeight: 1.55,
+              color: MUTED,
+            }}
+          >
+            {repo.description}
+          </span>
+
+          <span
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              alignItems: "center",
+              gap: "0.9rem",
+              fontFamily: "var(--font-dm-mono)",
+              fontSize: "0.68rem",
+              letterSpacing: "0.14em",
+              textTransform: "uppercase",
+              color: FAINT,
+            }}
+          >
+            <span style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem" }}>
+              <span
+                aria-hidden="true"
+                style={{
+                  width: "8px",
+                  height: "8px",
+                  background: toneFor(repo.language),
+                }}
+              />
+              {repo.language || "Unknown"}
+            </span>
+            <span aria-hidden="true">|</span>
+            <span style={{ color: stars > 0 ? "var(--acid)" : FAINT }}>
+              ★ {stars}
+            </span>
+          </span>
+        </span>
+
+        <span
+          aria-hidden="true"
+          style={{
+            justifySelf: "end",
+            fontSize: "1.6rem",
+            lineHeight: 1,
+            color: isActive ? "var(--acid)" : "var(--paper)",
+            transform: isActive ? "translateX(8px)" : "translateX(0)",
+            transition: `transform 380ms ${EASE}, color 260ms ${EASE}`,
+          }}
+        >
+          →
+        </span>
+      </a>
+    </li>
+  );
+}
+
+function PreviewCard({ repo, visible }: { repo: SelectedWorkRepo | null; visible: boolean }) {
   const cardRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
     const card = cardRef.current;
-    if (!card || isReducedMotion() || !window.matchMedia("(pointer: fine)").matches) return;
-    gsap.set(card, { xPercent: -50, yPercent: -108, scale: 0.92, autoAlpha: 0 });
-    const xTo = gsap.quickTo(card, "x", { duration: 0.45, ease: "power3.out" });
-    const yTo = gsap.quickTo(card, "y", { duration: 0.45, ease: "power3.out" });
-    const onMove = (e: PointerEvent) => { xTo(e.clientX); yTo(e.clientY); };
-    window.addEventListener("pointermove", onMove, { passive: true });
-    return () => window.removeEventListener("pointermove", onMove);
+    if (!card) return;
+    if (!shouldAnimate() || !window.matchMedia("(pointer: fine)").matches) return;
+    gsap.set(card, { xPercent: -50, yPercent: -112, scale: 0.92, autoAlpha: 0 });
+    const xTo = gsap.quickTo(card, "x", { duration: 0.5, ease: "power3.out" });
+    const yTo = gsap.quickTo(card, "y", { duration: 0.5, ease: "power3.out" });
+    const move = (event: PointerEvent): void => {
+      xTo(event.clientX);
+      yTo(event.clientY);
+    };
+    window.addEventListener("pointermove", move, { passive: true });
+    return () => window.removeEventListener("pointermove", move);
   }, []);
 
   useGSAP(() => {
-    if (!cardRef.current) return;
-    gsap.to(cardRef.current, { autoAlpha: visible ? 1 : 0, scale: visible ? 1 : 0.92, duration: 0.28, ease: "power3.out", overwrite: "auto" });
+    const card = cardRef.current;
+    if (!card) return;
+    gsap.to(card, {
+      autoAlpha: visible ? 1 : 0,
+      scale: visible ? 1 : 0.92,
+      duration: 0.35,
+      ease: "power3.out",
+      overwrite: "auto",
+    });
   }, [visible]);
 
   return (
-    <div ref={cardRef} aria-hidden="true" className="preview-card">
-      {project?.previewImage ? (
-        <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 10" }}>
-          <Image src={project.previewImage} alt={`${project.name} preview`} fill sizes="390px" style={{ objectFit: "cover" }} />
-        </div>
-      ) : project ? (
-        <div style={{ padding: "1.15rem", display: "grid", gap: "0.6rem" }}>
-          <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
-            <span className="kicker" style={{ color: "var(--acid)" }}>{project.genre}</span>
-            <span className="kicker">{project.language}</span>
+    <div
+      ref={cardRef}
+      aria-hidden="true"
+      style={{
+        position: "fixed",
+        top: 0,
+        left: 0,
+        width: "min(420px, 38vw)",
+        aspectRatio: "16 / 10",
+        zIndex: 60,
+        pointerEvents: "none",
+        overflow: "hidden",
+        borderRadius: 12,
+        border: "1px solid var(--line)",
+        background: "var(--night)",
+        boxShadow: "0 24px 80px rgba(0, 0, 0, 0.55)",
+      }}
+    >
+      {repo?.previewImage ? (
+        <Image
+          src={repo.previewImage}
+          alt={`${repo.name} preview`}
+          fill
+          sizes="420px"
+          style={{ objectFit: "cover" }}
+        />
+      ) : repo?.previewUrl ? (
+        <iframe
+          src={repo.previewUrl}
+          title="Live preview"
+          tabIndex={-1}
+          loading="lazy"
+          sandbox="allow-scripts allow-same-origin allow-forms"
+          style={{ width: "100%", height: "100%", border: 0 }}
+        />
+      ) : null}
+    </div>
+  );
+}
+
+function WorkSheet({ repo, open, onClose }: { repo: SelectedWorkRepo | null; open: boolean; onClose: () => void }) {
+  const sheetRef = useRef<HTMLDivElement>(null);
+
+  useGSAP(() => {
+    const sheet = sheetRef.current;
+    if (!sheet) return;
+    gsap.to(sheet, {
+      autoAlpha: open ? 1 : 0,
+      y: open ? "0%" : "100%",
+      duration: 0.45,
+      ease: "expo.out",
+      overwrite: "auto",
+    });
+  }, [open]);
+
+  useEffect(() => {
+    if (!open) return;
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = "hidden";
+    const onKey = (event: KeyboardEvent): void => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      root.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, onClose]);
+
+  return (
+    <div
+      ref={sheetRef}
+      role="dialog"
+      aria-modal="true"
+      aria-label={repo ? `${repo.name} details` : "Work details"}
+      style={{
+        position: "fixed",
+        left: 0,
+        right: 0,
+        bottom: 0,
+        zIndex: 500,
+        visibility: "hidden",
+        opacity: 0,
+        maxHeight: "82dvh",
+        overflowY: "auto",
+        background: "var(--night)",
+        borderTop: "1px solid var(--line)",
+        borderTopLeftRadius: 20,
+        borderTopRightRadius: 20,
+        padding: "1rem 1.25rem calc(1.5rem + env(safe-area-inset-bottom))",
+        boxShadow: "0 -24px 80px rgba(0, 0, 0, 0.6)",
+      }}
+    >
+      <div
+        aria-hidden="true"
+        style={{
+          width: 44,
+          height: 4,
+          borderRadius: 999,
+          background: "var(--line)",
+          margin: "0 auto 1rem",
+        }}
+      />
+      {repo ? (
+        <div style={{ display: "grid", gap: "1rem" }}>
+          <div style={{ display: "flex", alignItems: "flex-start", justifyContent: "space-between", gap: "1rem" }}>
+            <div>
+              <p style={{ margin: 0, fontFamily: "var(--font-dm-mono)", fontSize: "0.65rem", letterSpacing: "0.2em", textTransform: "uppercase", color: MUTED }}>
+                {repo.genre} — {repo.language}
+              </p>
+              <h3 style={{ margin: "0.4rem 0 0", fontFamily: "var(--font-archivo-black)", fontSize: "1.6rem", color: "var(--paper)" }}>
+                {repo.name}
+              </h3>
+            </div>
+            <button
+              type="button"
+              onClick={onClose}
+              aria-label="Close details"
+              style={{
+                flexShrink: 0,
+                width: 40,
+                height: 40,
+                borderRadius: 999,
+                border: "1px solid var(--line)",
+                background: "transparent",
+                color: "var(--paper)",
+                fontSize: "1.1rem",
+              }}
+            >
+              ×
+            </button>
           </div>
-          <p style={{ margin: 0, fontFamily: "var(--font-archivo-black)", fontSize: "1.2rem", textTransform: "uppercase" }}>{project.name}</p>
-          <ul style={{ margin: 0, paddingLeft: "1rem", display: "grid", gap: "0.28rem", fontSize: "0.8rem", color: "var(--muted)" }}>
-            {project.highlights.slice(0, 3).map((h) => <li key={h}>{h}</li>)}
-          </ul>
+          {repo.previewImage ? (
+            <Image
+              src={repo.previewImage}
+              alt={`${repo.name} preview`}
+              width={800}
+              height={500}
+              sizes="100vw"
+              style={{ width: "100%", height: "auto", borderRadius: 12, border: "1px solid var(--line)" }}
+            />
+          ) : null}
+          {repo.previewUrl && !repo.previewImage ? (
+            <a
+              href={repo.previewUrl}
+              target="_blank"
+              rel="noreferrer"
+              style={{
+                display: "block",
+                borderRadius: 12,
+                border: "1px solid var(--acid)",
+                padding: "1rem",
+                textAlign: "center",
+                fontFamily: "var(--font-dm-mono)",
+                fontSize: "0.75rem",
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                color: "var(--acid)",
+                textDecoration: "none",
+              }}
+            >
+              Open live site →
+            </a>
+          ) : null}
+          <p style={{ margin: 0, fontSize: "0.95rem", lineHeight: 1.6, color: "color-mix(in srgb, var(--paper) 75%, transparent)" }}>
+            {repo.description}
+          </p>
+          <div style={{ display: "flex", gap: "0.75rem" }}>
+            <a
+              href={repo.url}
+              target="_blank"
+              rel="noreferrer"
+              style={{
+                flex: 1,
+                textAlign: "center",
+                borderRadius: 999,
+                border: "1px solid var(--paper)",
+                padding: "0.85rem",
+                fontFamily: "var(--font-dm-mono)",
+                fontSize: "0.7rem",
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                color: "var(--paper)",
+                textDecoration: "none",
+              }}
+            >
+              {repo.url.includes("vercel.app") ? "Open site" : "Open repo"} ★ {repo.stars}
+            </a>
+            <button
+              type="button"
+              onClick={onClose}
+              style={{
+                flex: 1,
+                borderRadius: 999,
+                border: "1px solid var(--line)",
+                background: "transparent",
+                padding: "0.85rem",
+                fontFamily: "var(--font-dm-mono)",
+                fontSize: "0.7rem",
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                color: "var(--paper)",
+              }}
+            >
+              Close
+            </button>
+          </div>
         </div>
       ) : null}
     </div>
   );
 }
 
-export default function SelectedWork({ starsByRepo }: { starsByRepo: Record<string, number> }) {
-  const [filter, setFilter] = useState<"All" | ProjectCategory>("All");
-  const [hovered, setHovered] = useState<Project | null>(null);
-  const [previewOn, setPreviewOn] = useState(false);
-  const [selected, setSelected] = useState<Project | null>(null);
-  const dialogRef = useRef<HTMLDialogElement>(null);
+export default function SelectedWork() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const [active, setActive] = useState<number | null>(null);
+  const [preview, setPreview] = useState<SelectedWorkRepo | null>(null);
+  const [previewVisible, setPreviewVisible] = useState(false);
+  const [sheet, setSheet] = useState<SelectedWorkRepo | null>(null);
+  const [sheetOpen, setSheetOpen] = useState(false);
 
-  const visibleProjects = filter === "All" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+  const handleActivate = (rank: number | null): void => {
+    setActive(rank);
+    const found = rank === null ? undefined : selectedWorkRepos.find((item) => item.rank === rank);
+    if (found && (found.previewUrl ?? found.previewImage)) {
+      setPreview(found);
+      setPreviewVisible(true);
+    } else if (rank === null) {
+      setPreviewVisible(false);
+    }
+  };
+
+  const expandSheet = (repo: SelectedWorkRepo): void => {
+    setSheet(repo);
+    setSheetOpen(true);
+  };
+  const [liveStars, setLiveStars] = useState<Record<string, number>>({});
 
   useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog) return;
-    if (selected && !dialog.open) dialog.showModal();
-    else if (!selected && dialog.open) dialog.close();
-  }, [selected]);
+    let mounted = true;
 
-  // Safari fallback for <dialog closedby="any"> light-dismiss
-  useEffect(() => {
-    const dialog = dialogRef.current;
-    if (!dialog || "closedBy" in HTMLDialogElement.prototype) return;
-    const outside = (e: PointerEvent) => {
-      const r = dialog.getBoundingClientRect();
-      return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+    void (async () => {
+      const { repos } = await getGitHubData();
+      if (!mounted) return;
+      const next: Record<string, number> = {};
+      for (const repo of repos) next[repo.name] = repo.stars;
+      setLiveStars(next);
+    })();
+
+    return () => {
+      mounted = false;
     };
-    let pressedOutside = false;
-    const onDown = (e: PointerEvent) => { pressedOutside = outside(e); };
-    const onUp = (e: PointerEvent) => { if (pressedOutside && outside(e)) dialog.close(); };
-    dialog.addEventListener("pointerdown", onDown);
-    dialog.addEventListener("pointerup", onUp);
-    return () => { dialog.removeEventListener("pointerdown", onDown); dialog.removeEventListener("pointerup", onUp); };
   }, []);
 
+  useGSAP(
+    () => {
+      if (!shouldAnimate()) return;
+
+      const list = listRef.current;
+      if (!list) return;
+
+      const rows = gsap.utils.toArray<HTMLElement>(".work-row", list);
+      if (rows.length === 0) return;
+
+      gsap.set(rows, {
+        opacity: 0,
+        x: (index: number) => -(64 + index * 18),
+      });
+
+      gsap
+        .timeline({
+          scrollTrigger: {
+            trigger: list,
+            start: "top 84%",
+            end: "bottom 58%",
+            scrub: true,
+          },
+        })
+        .to(rows, {
+          opacity: 1,
+          x: 0,
+          duration: 0.55,
+          ease: "none",
+          stagger: 0.14,
+        });
+    },
+    { scope: listRef }
+  );
+
+  useWipeReveals(sectionRef);
+
   return (
-    <section id="quests" aria-labelledby="quests-heading" className="section section-defer">
-      <header className="section__head">
-        <div>
-          <p className="kicker">02 / Selected Work — {PROJECTS.length} Builds</p>
-          <h2 id="quests-heading" data-wipe className="display-h2">Selected<br /><span style={{ color: "var(--red)" }}>Work</span></h2>
+    <section
+      id="quests"
+      ref={sectionRef}
+      aria-labelledby="quests-heading"
+      style={sectionStyle}
+    >
+      <header
+        style={{
+          display: "flex",
+          flexWrap: "wrap",
+          alignItems: "flex-end",
+          justifyContent: "space-between",
+          gap: "1.5rem",
+          marginBottom: "clamp(2.5rem, 5vw, 4rem)",
+        }}
+      >
+        <div style={{ display: "grid", gap: "0.9rem" }}>
+          <span style={labelStyle}>Quest Log — {selectedWorkRepos.length} Entries</span>
+          <h2
+            id="quests-heading"
+            data-wipe
+            style={{
+              margin: 0,
+              fontFamily: "var(--font-archivo-black)",
+              fontSize: "clamp(2.25rem, 7vw, 5.5rem)",
+              lineHeight: 0.86,
+              letterSpacing: "-0.035em",
+              textTransform: "uppercase",
+            }}
+          >
+            Selected
+            <br />
+            <span style={{ color: "var(--red)" }}>Work</span>
+          </h2>
         </div>
-        <p className="section__head-copy">Shipped edge apps, native C99/AVX2 engines, and developer CLIs. Hover for specs or open details.</p>
+        <p
+          style={{
+            maxWidth: "34ch",
+            margin: 0,
+            fontFamily: "var(--font-dm-mono)",
+            fontSize: "0.7rem",
+            lineHeight: 1.7,
+            letterSpacing: "0.1em",
+            textTransform: "uppercase",
+            color: FAINT,
+            textAlign: "right",
+          }}
+        >
+          Star counts live from the GitHub API, static snapshot on failure.
+        </p>
       </header>
 
-      <div className="filter-bar" role="group" aria-label="Filter projects by category">
-        {CATEGORIES.map((cat) => (
-          <button key={cat} type="button" className="filter-pill" aria-pressed={filter === cat} onClick={() => setFilter(cat)}>{cat}</button>
+      <ul ref={listRef} style={listStyle}>
+        {selectedWorkRepos.map((repo) => (
+          <WorkRow
+            key={repo.id}
+            repo={repo}
+            stars={liveStars[repo.name] ?? repo.stars}
+            isActive={active === repo.rank}
+            onActivate={handleActivate}
+            onExpand={expandSheet}
+          />
         ))}
-      </div>
-
-      <ul className="work-list">
-        {visibleProjects.map((project) => {
-          const stars = project.repoName ? starsByRepo[project.repoName] ?? project.stars ?? 0 : 0;
-          const href = project.liveUrl ?? project.repoUrl;
-          return (
-            <li
-              key={project.id}
-              className="work-row"
-              onMouseEnter={() => { setHovered(project); setPreviewOn(true); }}
-              onMouseLeave={() => setPreviewOn(false)}
-              onFocus={() => { setHovered(project); setPreviewOn(true); }}
-              onBlur={() => setPreviewOn(false)}
-            >
-              <span className="kicker" style={{ color: "var(--faint)", paddingTop: "0.35rem" }}>{String(project.rank).padStart(2, "0")}</span>
-              <div style={{ display: "grid", gap: "0.6rem" }}>
-                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.55rem" }}>
-                  <span className="kicker" style={{ color: "var(--cobalt)" }}>{project.genre}</span>
-                  {project.liveUrl ? <span className="work-badge work-badge--live">Live ↗</span> : project.privateRepo ? <span className="work-badge work-badge--case">Case Study</span> : null}
-                  {stars > 0 ? <span className="work-badge" style={{ color: "var(--acid)" }}>★ {stars}</span> : null}
-                </div>
-                <h3 className="work-row__title">
-                  {href ? (
-                    <a href={href} target="_blank" rel="noreferrer" data-cursor-label={project.liveUrl ? "live" : "repo"}>{project.name}</a>
-                  ) : (
-                    <button type="button" onClick={() => setSelected(project)} data-cursor-label="specs" style={{ textAlign: "left", padding: 0 }}>{project.name}</button>
-                  )}
-                </h3>
-                <p style={{ maxWidth: "56ch", margin: 0, fontSize: "0.95rem", lineHeight: 1.55, color: "var(--muted)" }}>{project.description}</p>
-                <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: "0.5rem" }}>
-                  <span className="kicker" style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem", marginRight: "0.35rem" }}>
-                    <span aria-hidden="true" style={{ width: 8, height: 8, background: project.languageTone }} />
-                    {project.language}
-                  </span>
-                  {project.stack.slice(0, 4).map((tech) => <span key={tech} className="tag-chip">{tech}</span>)}
-                </div>
-              </div>
-              <div className="work-row__actions">
-                <button type="button" className="pill-btn" data-cursor-label="specs" onClick={() => setSelected(project)} style={{ padding: "0.5em 0.95em", fontSize: "0.65rem" }}>Specs</button>
-                {href ? <a href={href} target="_blank" rel="noreferrer" aria-label={`Open ${project.name}`} data-cursor-label={project.liveUrl ? "live" : "repo"} style={{ fontSize: "1.4rem", lineHeight: 1, padding: "0.25rem" }}>→</a> : null}
-              </div>
-            </li>
-          );
-        })}
       </ul>
-
-      <PreviewCard project={hovered} visible={previewOn} />
-
-      <dialog
-        ref={dialogRef}
-        className="work-sheet"
-        aria-labelledby="work-sheet-title"
-        {...({ closedby: "any" } as Record<string, string>)}
-        onClose={() => { if (dialogRef.current) dialogRef.current.returnValue = ""; setSelected(null); }}
-      >
-        {selected ? (
-          <div style={{ display: "grid", gap: "1rem" }}>
-            <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "1rem" }}>
-              <div>
-                <p className="kicker" style={{ color: "var(--acid)" }}>{selected.genre} · {selected.language}</p>
-                <h1 id="work-sheet-title" style={{ margin: "0.4rem 0 0", fontFamily: "var(--font-archivo-black)", fontSize: "clamp(1.5rem, 4vw, 2.1rem)", textTransform: "uppercase", lineHeight: 0.95 }}>{selected.name}</h1>
-              </div>
-              <form method="dialog">
-                <button type="submit" value="close" aria-label="Close project details" className="pill-btn" style={{ padding: "0.45rem 0.85rem" }}>×</button>
-              </form>
-            </div>
-            {selected.previewImage ? (
-              <div style={{ position: "relative", width: "100%", aspectRatio: "16 / 10", borderRadius: 10, overflow: "hidden", border: "1px solid var(--line)" }}>
-                <Image src={selected.previewImage} alt={`${selected.name} screenshot`} fill sizes="(max-width: 640px) 100vw, 600px" style={{ objectFit: "cover" }} />
-              </div>
-            ) : null}
-            <p style={{ margin: 0, fontSize: "0.95rem", lineHeight: 1.6, color: "var(--muted)" }}>{selected.description}</p>
-            <div>
-              <p className="kicker" style={{ marginBottom: "0.45rem" }}>Architecture &amp; Highlights</p>
-              <ul style={{ margin: 0, paddingLeft: "1.15rem", display: "grid", gap: "0.38rem", fontSize: "0.9rem", lineHeight: 1.5 }}>
-                {selected.highlights.map((item) => <li key={item}>{item}</li>)}
-              </ul>
-            </div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.45rem" }}>
-              {selected.stack.map((tech) => <span key={tech} className="tag-chip">{tech}</span>)}
-            </div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: "0.75rem", paddingTop: "0.3rem" }}>
-              {selected.liveUrl ? <a href={selected.liveUrl} target="_blank" rel="noreferrer" className="pill-btn pill-btn--solid">Open Live Site ↗</a> : null}
-              {selected.repoUrl ? <a href={selected.repoUrl} target="_blank" rel="noreferrer" className="pill-btn pill-btn--cobalt">Open GitHub Repo →</a> : null}
-              {selected.privateRepo && !selected.liveUrl ? <span className="kicker" style={{ alignSelf: "center" }}>Private repository · Walk-through on request</span> : null}
-            </div>
-          </div>
-        ) : null}
-      </dialog>
+      <PreviewCard repo={preview} visible={previewVisible} />
+      <WorkSheet repo={sheet} open={sheetOpen} onClose={() => setSheetOpen(false)} />
     </section>
   );
 }
