@@ -9,14 +9,16 @@ const CONTACT_CSS = `
 .contact-ripple { position: relative; display: inline-flex; align-items: center; justify-content: center; overflow: hidden; }
 `;
 
-export function Contact() {
+export function Contact({ initialProfile }: { initialProfile?: GitHubProfile }) {
   const headingRef = useRef<HTMLSpanElement>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
+  const [copied, setCopied] = useState(false);
 
 // Server-safe: fetch GitHub data on client only, fall back to static vars
-  const [profile, setProfile] = useState<GitHubProfile>(staticProfile);
+  const [profile, setProfile] = useState<GitHubProfile>(initialProfile ?? staticProfile);
 
   useEffect(() => {
+    if (initialProfile) return;
     async function loadProfile() {
       try {
         const { profile: fetchedProfile } = await getGitHubData();
@@ -26,7 +28,17 @@ export function Contact() {
       }
     }
     loadProfile();
-  }, []);
+  }, [initialProfile]);
+
+  const copyEmail = async () => {
+    try {
+      await navigator.clipboard.writeText("sareyussif63@gmail.com");
+      setCopied(true);
+      window.setTimeout(() => setCopied(false), 2000);
+    } catch {
+      window.location.href = "mailto:sareyussif63@gmail.com";
+    }
+  };
 
   useGSAP(() => {
     const heading = headingRef.current;
@@ -122,6 +134,32 @@ export function Contact() {
             >
               Email
             </a>
+
+            <button
+              type="button"
+              onClick={copyEmail}
+              data-magnetic
+              data-ripple
+              data-cursor-label="copy"
+              className="contact-ripple"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                justifyContent: "center",
+                padding: "0.85rem 1.75rem",
+                border: "1px solid var(--line)",
+                borderRadius: 999,
+                background: "transparent",
+                fontFamily: "var(--font-dm-mono)",
+                fontSize: "0.75rem",
+                letterSpacing: "0.18em",
+                textTransform: "uppercase",
+                color: copied ? "var(--acid)" : "var(--paper)",
+                cursor: "pointer",
+              }}
+            >
+              {copied ? "Copied ✓" : "Copy Email"}
+            </button>
 
             <a
               href={profile.url}

@@ -92,6 +92,9 @@ export default function TrailLayer() {
       }
       trail.push({ x, y, t: performance.now() });
       while (trail.length > TRAIL_MAX) trail.shift();
+      if (frame === 0 && !document.hidden) {
+        frame = requestAnimationFrame(tick);
+      }
     };
 
     const draw = (time: number): void => {
@@ -127,8 +130,12 @@ export default function TrailLayer() {
     };
 
     const tick = (time: number): void => {
-      frame = requestAnimationFrame(tick);
       if (!document.hidden) draw(time);
+      if (trails.size > 0 && !document.hidden) {
+        frame = requestAnimationFrame(tick);
+      } else {
+        frame = 0;
+      }
     };
 
     const onTouchStart = (event: TouchEvent): void => {
@@ -162,7 +169,6 @@ export default function TrailLayer() {
     };
 
     resize();
-    frame = requestAnimationFrame(tick);
     const vv = window.visualViewport;
     window.addEventListener("resize", resize);
     vv?.addEventListener("resize", resize);

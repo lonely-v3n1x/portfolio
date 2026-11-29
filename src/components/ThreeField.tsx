@@ -17,7 +17,6 @@ import {
   WebGLRenderer,
 } from "three";
 import { gsap, useGSAP, ScrollTrigger, isReducedMotion } from "@/lib/animations";
-import TouchField from "./TouchField";
 
 const DENSITY = { desktop: 650, mobile: 260 };
 const MIN_WIDTH = 820;
@@ -266,7 +265,6 @@ export default function ThreeField() {
 
   return (
     <div className="field" aria-hidden="true">
-      <TouchField />
       <div className="field__gl" ref={mountRef} />
       <style jsx>{`
         .field {

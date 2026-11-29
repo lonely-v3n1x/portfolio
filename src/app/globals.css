@@ -93,3 +93,121 @@ button, a { -webkit-tap-highlight-color: transparent; }
 @media (prefers-reduced-motion: reduce) {
   .ticker__track { animation: none; }
 }
+
+/* Native <dialog> command palette */
+dialog.cmd-palette {
+  margin: auto;
+  width: min(34rem, calc(100vw - 1.5rem));
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--night);
+  color: var(--paper);
+  box-shadow: 0 28px 90px rgba(0, 0, 0, 0.72);
+  overflow: hidden;
+}
+dialog.cmd-palette:modal { overscroll-behavior: contain; }
+dialog.cmd-palette::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(6, 6, 10, 0.72);
+  backdrop-filter: blur(6px);
+}
+@media (prefers-reduced-motion: no-preference) {
+  dialog.cmd-palette {
+    opacity: 0;
+    transform: translateY(-10px) scale(0.98);
+    transition: opacity 0.2s ease, transform 0.26s cubic-bezier(0.16, 1, 0.3, 1), display 0.2s, overlay 0.2s;
+    transition-behavior: allow-discrete;
+  }
+  dialog.cmd-palette[open] { opacity: 1; transform: translateY(0) scale(1); }
+  @starting-style { dialog.cmd-palette[open] { opacity: 0; transform: translateY(-10px) scale(0.98); } }
+}
+.cmd-palette__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.7rem 1rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-dm-mono);
+  font-size: 0.68rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--acid);
+}
+.cmd-palette__esc {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: transparent;
+  padding: 0.2rem 0.45rem;
+  font-family: var(--font-dm-mono);
+  font-size: 0.62rem;
+  color: var(--paper);
+  cursor: pointer;
+}
+.cmd-palette__input {
+  width: 100%;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+  background: transparent;
+  padding: 0.85rem 1rem;
+  color: var(--paper);
+  font-family: var(--font-dm-mono);
+  font-size: 0.85rem;
+  outline: none;
+}
+.cmd-palette__list {
+  list-style: none;
+  margin: 0;
+  padding: 0.45rem;
+  max-height: 52vh;
+  overflow-y: auto;
+}
+.cmd-palette__item {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.65rem 0.75rem;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--paper);
+  font-family: var(--font-dm-mono);
+  font-size: 0.78rem;
+  text-align: left;
+  cursor: pointer;
+}
+.cmd-palette__item.is-active {
+  background: color-mix(in srgb, var(--cobalt) 24%, transparent);
+  color: var(--acid);
+}
+.cmd-palette__hint {
+  font-size: 0.64rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  opacity: 0.6;
+}
+.cmd-palette__empty {
+  padding: 1rem;
+  font-family: var(--font-dm-mono);
+  font-size: 0.78rem;
+  opacity: 0.6;
+}
+
+/* Print-to-PDF support for /pro */
+@media print {
+  :root {
+    --night: #ffffff;
+    --paper: #111111;
+    --red: #b91c1c;
+    --acid: #166534;
+    --cobalt: #1d4ed8;
+    --line: rgba(0, 0, 0, 0.18);
+  }
+  body { background: #ffffff !important; color: #111111 !important; }
+  .pro-no-print { display: none !important; }
+  .pro-print-main { padding: 0.5rem 0 !important; max-width: 100% !important; }
+  section, li { break-inside: avoid; }
+}

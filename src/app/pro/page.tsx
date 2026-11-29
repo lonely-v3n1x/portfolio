@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { staticProfile, selectedWorkRepos } from "@/data/github";
+import PrintButton from "@/components/PrintButton";
 
 const MUTED = "color-mix(in srgb, var(--paper) 54%, transparent)";
 const FAINT = "color-mix(in srgb, var(--paper) 40%, transparent)";
@@ -173,6 +174,7 @@ export default function ProPage() {
   return (
     <>
       <header
+        className="pro-no-print"
         style={{
           position: "fixed",
           top: 0,
@@ -235,11 +237,13 @@ export default function ProPage() {
             >
               GitHub
             </a>
+            <PrintButton />
           </div>
         </nav>
       </header>
 
       <main
+        className="pro-print-main"
         style={{
           maxWidth: "56rem",
           margin: "0 auto",
@@ -515,6 +519,7 @@ export default function ProPage() {
         />
 
         <footer
+          className="pro-no-print"
           style={{
             marginTop: "2rem",
             padding: "1.25rem 0",

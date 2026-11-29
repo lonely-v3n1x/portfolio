@@ -123,13 +123,27 @@ export async function fetchGitHubData(): Promise<{
   const timeoutId = setTimeout(() => controller.abort(), 5000);
 
   try {
+    const headers: Record<string, string> = {
+      Accept: "application/vnd.github+json",
+      "User-Agent": "yussifsare-portfolio",
+    };
+    if (process.env.GITHUB_TOKEN) {
+      headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
+    }
+
     const [profileRes, reposRes] = await Promise.all([
       fetch("https://api.github.com/users/lonely-v3n1x", {
+        headers,
         signal: controller.signal,
+        next: { revalidate: 3600 },
       }),
       fetch(
         "https://api.github.com/users/lonely-v3n1x/repos?sort=updated&per_page=100",
-        { signal: controller.signal }
+        {
+          headers,
+          signal: controller.signal,
+          next: { revalidate: 3600 },
+        }
       ),
     ]);
 
@@ -143,7 +157,7 @@ export async function fetchGitHubData(): Promise<{
     const profile: GitHubProfile = {
       username: profileData.login,
       url: profileData.html_url,
-      bio: profileData.bio ?? "",
+      bio: staticProfile.bio,
       publicRepos: profileData.public_repos,
       followers: profileData.followers,
       avatarUrl: profileData.avatar_url,

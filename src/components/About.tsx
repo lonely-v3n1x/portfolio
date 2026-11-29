@@ -68,7 +68,7 @@ const labelStyle: CSSProperties = {
   color: MUTED,
 };
 
-export default function About() {
+export default function About({ initialProfile }: { initialProfile?: GitHubProfile }) {
   const sectionRef = useRef<HTMLElement>(null);
   const portraitRef = useRef<HTMLElement>(null);
 const frameRef = useRef<HTMLButtonElement>(null);
@@ -76,9 +76,10 @@ const imgRef = useRef<HTMLImageElement>(null);
 const glareRef = useRef<HTMLSpanElement>(null);
   const scanRef = useRef<HTMLSpanElement>(null);
   const timelineRef = useRef<Timeline | null>(null);
-  const [profile, setProfile] = useState<GitHubProfile>(staticProfile);
+  const [profile, setProfile] = useState<GitHubProfile>(initialProfile ?? staticProfile);
 
   useEffect(() => {
+    if (initialProfile) return;
     let mounted = true;
 
     void (async () => {
@@ -93,7 +94,7 @@ const glareRef = useRef<HTMLSpanElement>(null);
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [initialProfile]);
 
   const playScan = useCallback(() => {
     const line = scanRef.current;

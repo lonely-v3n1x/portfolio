@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import type { CSSProperties } from "react";
 import Image from "next/image";
 import { getGitHubData, selectedWorkRepos } from "@/data/github";
-import type { SelectedWorkRepo } from "@/data/github";
+import type { Repo, SelectedWorkRepo } from "@/data/github";
 import { gsap, shouldAnimate, useGSAP } from "@/lib/animations";
 import { useWipeReveals } from "./motion";
 
@@ -192,6 +192,18 @@ function WorkRow({ repo, stars, isActive, onActivate, onExpand }: WorkRowProps) 
 
 function PreviewCard({ repo, visible }: { repo: SelectedWorkRepo | null; visible: boolean }) {
   const cardRef = useRef<HTMLDivElement>(null);
+  const visibleRef = useRef(visible);
+  const posRef = useRef({ x: 0, y: 0 });
+  const xToRef = useRef<((value: number) => gsap.core.Tween) | null>(null);
+  const yToRef = useRef<((value: number) => gsap.core.Tween) | null>(null);
+
+  useEffect(() => {
+    visibleRef.current = visible;
+    if (visible && (posRef.current.x !== 0 || posRef.current.y !== 0)) {
+      xToRef.current?.(posRef.current.x);
+      yToRef.current?.(posRef.current.y);
+    }
+  }, [visible]);
 
   useGSAP(() => {
     const card = cardRef.current;
@@ -200,12 +212,21 @@ function PreviewCard({ repo, visible }: { repo: SelectedWorkRepo | null; visible
     gsap.set(card, { xPercent: -50, yPercent: -112, scale: 0.92, autoAlpha: 0 });
     const xTo = gsap.quickTo(card, "x", { duration: 0.5, ease: "power3.out" });
     const yTo = gsap.quickTo(card, "y", { duration: 0.5, ease: "power3.out" });
+    xToRef.current = xTo;
+    yToRef.current = yTo;
     const move = (event: PointerEvent): void => {
+      posRef.current.x = event.clientX;
+      posRef.current.y = event.clientY;
+      if (!visibleRef.current) return;
       xTo(event.clientX);
       yTo(event.clientY);
     };
     window.addEventListener("pointermove", move, { passive: true });
-    return () => window.removeEventListener("pointermove", move);
+    return () => {
+      window.removeEventListener("pointermove", move);
+      xToRef.current = null;
+      yToRef.current = null;
+    };
   }, []);
 
   useGSAP(() => {
@@ -435,7 +456,7 @@ function WorkSheet({ repo, open, onClose }: { repo: SelectedWorkRepo | null; ope
   );
 }
 
-export default function SelectedWork() {
+export default function SelectedWork({ initialRepos }: { initialRepos?: Repo[] }) {
   const sectionRef = useRef<HTMLElement>(null);
   const listRef = useRef<HTMLUListElement>(null);
   const [active, setActive] = useState<number | null>(null);
@@ -459,9 +480,16 @@ export default function SelectedWork() {
     setSheet(repo);
     setSheetOpen(true);
   };
-  const [liveStars, setLiveStars] = useState<Record<string, number>>({});
+  const [liveStars, setLiveStars] = useState<Record<string, number>>(() => {
+    const next: Record<string, number> = {};
+    if (initialRepos) {
+      for (const repo of initialRepos) next[repo.name] = repo.stars;
+    }
+    return next;
+  });
 
   useEffect(() => {
+    if (initialRepos) return;
     let mounted = true;
 
     void (async () => {
@@ -475,7 +503,7 @@ export default function SelectedWork() {
     return () => {
       mounted = false;
     };
-  }, []);
+  }, [initialRepos]);
 
   useGSAP(
     () => {

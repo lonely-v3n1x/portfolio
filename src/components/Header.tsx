@@ -20,7 +20,7 @@ const brandStyle: React.CSSProperties = {
   color: "var(--acid)",
 };
 
-export default function Header() {
+export default function Header({ onOpenPalette }: { onOpenPalette?: () => void }) {
   const rootRef = useRef<HTMLElement>(null);
 
   useMagnetic(rootRef, { pull: 0.22, reach: 90 });
@@ -65,6 +65,25 @@ export default function Header() {
           <a href="#contact" data-magnetic data-scramble data-cursor-label="open contact" style={linkStyle}>
             Contact
           </a>
+          {onOpenPalette ? (
+            <button
+              type="button"
+              onClick={onOpenPalette}
+              data-magnetic
+              data-cursor-label="command"
+              aria-label="Open command palette"
+              style={{
+                ...linkStyle,
+                background: "transparent",
+                border: "1px solid var(--line)",
+                borderRadius: 999,
+                padding: "0.38rem 0.72rem",
+                cursor: "pointer",
+              }}
+            >
+              ⌘K
+            </button>
+          ) : null}
           <a
             href="/pro"
             data-magnetic

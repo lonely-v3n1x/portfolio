@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import dynamic from "next/dynamic";
 import { gsap, useGSAP, isReducedMotion, splitTextToChars } from "@/lib/animations";
 import { getMood } from "@/lib/mood";
@@ -10,6 +10,10 @@ import { useMagnetic, useRipple } from "./motion";
 const ThreeField = dynamic(() => import("./ThreeField"), {
   ssr: false,
   loading: () => <ThreeFieldPlaceholder />,
+});
+
+const TouchField = dynamic(() => import("./TouchField"), {
+  ssr: false,
 });
 
 const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&@/\\";
@@ -31,9 +35,10 @@ function orientationSupported(): boolean {
 }
 
 // Gradient must match ThreeField's .field background or the chunk swap flashes.
-function ThreeFieldPlaceholder() {
+function ThreeFieldPlaceholder({ children }: { children?: ReactNode }) {
   return (
     <div className="field" aria-hidden="true">
+      {children}
       <style jsx>{`
         .field {
           position: absolute;
@@ -85,12 +90,17 @@ export default function Hero() {
       y: gsap.quickTo(char, "y", { duration: 0.8, ease: "power3.out" }),
     }));
     let rects: DOMRect[] = [];
+    let rectsDirty = true;
     const measure = () => {
       rects = chars.map((char) => char.getBoundingClientRect());
+      rectsDirty = false;
     };
-    measure();
+    const markDirty = () => {
+      rectsDirty = true;
+    };
 
     const repel = (clientX: number, clientY: number) => {
+      if (rectsDirty) measure();
       for (let i = 0; i < chars.length; i += 1) {
         const rect = rects[i];
         if (!rect) continue;
@@ -145,8 +155,8 @@ export default function Hero() {
     root.addEventListener("touchend", onReset, { passive: true });
     root.addEventListener("touchcancel", onReset, { passive: true });
     title.addEventListener("pointerdown", onScramble);
-    window.addEventListener("resize", measure);
-    window.addEventListener("scroll", measure, { passive: true });
+    window.addEventListener("resize", markDirty);
+    window.addEventListener("scroll", markDirty, { passive: true });
 
     return () => {
       root.removeEventListener("pointermove", onPointerMove);
@@ -155,8 +165,8 @@ export default function Hero() {
       root.removeEventListener("touchend", onReset);
       root.removeEventListener("touchcancel", onReset);
       title.removeEventListener("pointerdown", onScramble);
-      window.removeEventListener("resize", measure);
-      window.removeEventListener("scroll", measure);
+      window.removeEventListener("resize", markDirty);
+      window.removeEventListener("scroll", markDirty);
       if (scramble) scramble.kill();
     };
   });
@@ -167,6 +177,18 @@ export default function Hero() {
   const [tiltReady, setTiltReady] = useState(false);
   const [tiltOn, setTiltOn] = useState(false);
   const [moodLabel, setMoodLabel] = useState<string | null>(null);
+  const [isDesktopField, setIsDesktopField] = useState<boolean | null>(null);
+
+  useEffect(() => {
+    const mq = window.matchMedia("(min-width: 820px)");
+    const raf = window.requestAnimationFrame(() => setIsDesktopField(mq.matches));
+    const onChange = (event: MediaQueryListEvent) => setIsDesktopField(event.matches);
+    mq.addEventListener("change", onChange);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      mq.removeEventListener("change", onChange);
+    };
+  }, []);
 
   useGSAP(
     () => {
@@ -272,7 +294,15 @@ export default function Hero() {
   return (
     <>
       <section id="top" className="hero" ref={rootRef}>
-        <ThreeField />
+        {isDesktopField === true ? (
+          <ThreeField />
+        ) : isDesktopField === false ? (
+          <ThreeFieldPlaceholder>
+            <TouchField />
+          </ThreeFieldPlaceholder>
+        ) : (
+          <ThreeFieldPlaceholder />
+        )}
         <div className="hero__grid" aria-hidden="true" />
 
         <div className="hero__inner">
