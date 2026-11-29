@@ -32,16 +32,32 @@ const ENTRIES = [
     id: "atu",
     year: "2025 — 2028",
     label: "ATU · Level 200",
-    title: "HND Computer Science",
-    note: "Accra Technical University — web engineering, Java OOP, and low-level computer systems.",
-    tags: ["Computer Science", "Web Dev", "Systems"],
+    title: "Web Development",
+    note: "Accra Technical University (HND Computer Science). Semesters of broken layouts, semantically nested everything, and the lesson that structure has to come before style ever touches it.",
+    tags: ["HTML", "CSS", "JavaScript", "PHP"],
+  },
+  {
+    id: "cli",
+    year: "2020",
+    label: "Terminal",
+    title: "First CLI Contact",
+    note: "The first time a terminal actually answered back. Git, npm, remote deploys by command line — and a 2am build failure I had absolutely not earned yet.",
+    tags: ["Bash", "Git", "npm"],
+  },
+  {
+    id: "season-01",
+    year: "2024",
+    label: "Season 01",
+    title: "Frontend Motion",
+    note: "Where static layouts stopped being enough. GSAP timelines, scroll-linked sequences, easing discipline — and the rule that every one of them dies for reduced motion.",
+    tags: ["GSAP", "ScrollTrigger", "Motion"],
   },
   {
     id: "open",
     year: "2026",
     label: "Now",
     title: "Open For Work",
-    note: "Looking for frontend, full-stack, or systems roles where craft counts: motion, reliability, and clean engineering.",
+    note: "Looking for frontend, full-stack, or systems roles where craft counts: motion, accessibility, and a team that reads the brief twice before shipping once.",
     tags: ["Available", "Remote", "Full-Stack"],
     active: true,
   },
@@ -270,7 +286,7 @@ export default function Experience() {
             textAlign: "right",
           }}
         >
-          Not a résumé. Four rooms, one corridor — the moments that changed how I build.
+          Work first, then the journey — the moments that changed how I build.
         </p>
       </header>
 

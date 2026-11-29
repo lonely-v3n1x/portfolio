@@ -3,86 +3,166 @@ import Image from "next/image";
 import Link from "next/link";
 import { staticProfile, selectedWorkRepos } from "@/data/github";
 
-const SkillsGroup = ({
-  title,
-  items,
-}: {
-  title: string;
-  items: { name: string }[];
-}) => {
+const MUTED = "color-mix(in srgb, var(--paper) 54%, transparent)";
+const FAINT = "color-mix(in srgb, var(--paper) 40%, transparent)";
+
+const kickerStyle = {
+  margin: 0,
+  fontFamily: "var(--font-dm-mono)",
+  fontSize: "0.65rem",
+  letterSpacing: "0.18em",
+  textTransform: "uppercase" as const,
+  color: MUTED,
+};
+
+const h2Style = {
+  margin: 0,
+  fontFamily: "var(--font-archivo-black)",
+  fontSize: "clamp(1.35rem, 3vw, 1.9rem)",
+  lineHeight: 0.95,
+  letterSpacing: "-0.025em",
+  textTransform: "uppercase" as const,
+};
+
+const h3Style = {
+  margin: 0,
+  fontFamily: "var(--font-archivo-black)",
+  fontSize: "clamp(1rem, 2vw, 1.2rem)",
+  lineHeight: 1.05,
+  letterSpacing: "-0.02em",
+  textTransform: "uppercase" as const,
+  color: "var(--paper)",
+};
+
+const noteStyle = {
+  maxWidth: "60ch",
+  margin: 0,
+  fontSize: "0.84rem",
+  lineHeight: 1.5,
+  color: MUTED,
+};
+
+const tagStyle = {
+  padding: "0.2rem 0.45rem",
+  border: "1px solid var(--line)",
+  fontFamily: "var(--font-dm-mono)",
+  fontSize: "0.6rem",
+  letterSpacing: "0.12em",
+  textTransform: "uppercase" as const,
+  color: MUTED,
+};
+
+const EXPERIENCE_ITEMS = [
+  {
+    id: "revelo",
+    period: "2026",
+    sub: " — Intern",
+    title: "Software Intern",
+    note: "Revelo Integrities Technology, Accra — Aug to Oct 2026. Building internal engineering tools; project details confidential under NDA.",
+    tags: ["Internship", "Internal Tools", "NDA"],
+  },
+  {
+    id: "datamaker",
+    period: "2024 — 2025",
+    sub: " · Ghana",
+    title: "AI Data Annotator",
+    note: "Datamaker Ghana, Jun 2024 to Dec 2025. Bounding boxes, segmentation, and difficult PCD 3D labelling for ML training data — certified.",
+    tags: ["ML Data", "3D PCD", "Certified"],
+  },
+  {
+    id: "atu",
+    period: "2025 — 2026",
+    sub: " — ATU · Level 200",
+    title: "Web Development",
+    note: "Accra Technical University. Semesters of broken layouts, semantically nested everything, and the lesson that structure has to come before style ever touches it.",
+    tags: ["HTML", "CSS", "JavaScript"],
+  },
+  {
+    id: "cli",
+    period: "2020",
+    sub: " — Terminal",
+    title: "First CLI Contact",
+    note: "The first time a terminal actually answered back. Git, npm, remote deploys by command line — and a 2am build failure I had absolutely not earned yet.",
+    tags: ["Bash", "Git", "npm"],
+  },
+  {
+    id: "season-01",
+    period: "2024",
+    sub: " — Season 01",
+    title: "Frontend Motion",
+    note: "Where static layouts stopped being enough. GSAP timelines, scroll-linked sequences, easing discipline — and the rule that every one of them dies for reduced motion.",
+    tags: ["GSAP", "ScrollTrigger", "Motion"],
+  },
+  {
+    id: "open",
+    period: "2026",
+    sub: " — Now",
+    title: "Open For Work",
+    note: "Looking for frontend, full-stack, or systems roles where craft counts: motion, accessibility, and a team that reads the brief twice before shipping once.",
+    tags: ["Available", "Remote", "Full-Stack"],
+  },
+];
+
+function SkillsGroup({ title, items }: { title: string; items: string[] }) {
   return (
     <section
       style={{
-        padding: "clamp(4.5rem, 10vw, 8rem) clamp(1.25rem, 5vw, 4rem)",
+        padding: "1.1rem 0",
         background: "var(--night)",
         color: "var(--paper)",
         borderTop: "1px solid var(--line)",
       }}
     >
-      <header
+      <div
         style={{
-          display: "flex",
-          flexWrap: "wrap",
-          alignItems: "flex-end",
-          justifyContent: "space-between",
-          gap: "1.5rem",
-          marginBottom: "clamp(2.5rem, 5vw, 4rem)",
+          display: "grid",
+          gridTemplateColumns: "clamp(6.5rem, 16vw, 10rem) minmax(0, 1fr)",
+          gap: "0.75rem 1.25rem",
+          alignItems: "baseline",
         }}
       >
-        <div>
-          <p
-            style={{
-              margin: 0,
-              fontFamily: "var(--font-dm-mono)",
-              fontSize: "0.7rem",
-              letterSpacing: "0.2em",
-              textTransform: "uppercase",
-              color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-            }}
-          >
-            {title}
-          </p>
-          <h2
-            style={{
-              margin: 0,
-              fontFamily: "var(--font-archivo-black)",
-              fontSize: "clamp(2.25rem, 7vw, 5.5rem)",
-              lineHeight: 0.86,
-              letterSpacing: "-0.035em",
-              textTransform: "uppercase",
-            }}
-          >
-            {title}
-          </h2>
-        </div>
-      </header>
-
-      <ul style={{ listStyle: "none", margin: 0, padding: "0 2rem" }}>
-        {items.map((item) => (
-          <li
-            key={item.name}
-            style={{
-              display: "grid",
-              gap: "0.75rem",
-              marginBottom: "0.75rem",
-            }}
-          >
-            <span
+        <h2
+          style={{
+            margin: 0,
+            fontFamily: "var(--font-archivo-black)",
+            fontSize: "1rem",
+            lineHeight: 1.1,
+            letterSpacing: "-0.015em",
+            textTransform: "uppercase",
+          }}
+        >
+          {title}
+        </h2>
+        <ul
+          style={{
+            listStyle: "none",
+            margin: 0,
+            padding: 0,
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "0.45rem",
+          }}
+        >
+          {items.map((name) => (
+            <li
+              key={name}
               style={{
+                padding: "0.28rem 0.6rem",
+                border: "1px solid var(--line)",
                 fontFamily: "var(--font-dm-mono)",
-                fontSize: "clamp(1rem, 2.4vw, 1.5rem)",
-                letterSpacing: "-0.02em",
+                fontSize: "0.78rem",
+                letterSpacing: "-0.01em",
                 color: "var(--paper)",
               }}
             >
-              {item.name}
-            </span>
-          </li>
-        ))}
-      </ul>
+              {name}
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
-};
+}
 
 export const metadata: Metadata = {
   title: "Profile",
@@ -92,7 +172,8 @@ export const metadata: Metadata = {
 export default function ProPage() {
   return (
     <>
-      <header style={{
+      <header
+        style={{
           position: "fixed",
           top: 0,
           left: 0,
@@ -100,76 +181,83 @@ export default function ProPage() {
           zIndex: 50,
           background: "var(--night)",
           borderBottom: "1px solid var(--line)",
-        }}>
-          <nav style={{
-            padding: "0 clamp(1rem, 5vw, 2rem)",
+        }}
+      >
+        <nav
+          style={{
+            padding: "0.65rem clamp(1rem, 4vw, 2rem)",
             display: "flex",
             alignItems: "center",
             justifyContent: "space-between",
-            maxWidth: "clamp(64rem, 90vw, 80rem)",
+            maxWidth: "56rem",
             margin: "0 auto",
-          }}>
+          }}
+        >
+          <Link
+            href="/"
+            style={{
+              fontFamily: "var(--font-archivo-black)",
+              fontSize: "1.15rem",
+              textDecoration: "none",
+              color: "var(--paper)",
+            }}
+          >
+            YS
+          </Link>
+          <div style={{ display: "flex", gap: "1.25rem", alignItems: "center" }}>
             <Link
               href="/"
               style={{
-                fontFamily: "var(--font-archivo-black)",
-                fontSize: "clamp(1.5rem, 4vw, 2.5rem)",
+                fontFamily: "var(--font-dm-mono)",
+                fontSize: "0.66rem",
+                letterSpacing: "0.1em",
+                textTransform: "uppercase",
+                color: "var(--night)",
+                background: "var(--acid)",
+                borderRadius: 999,
+                padding: "0.4rem 0.85rem",
                 textDecoration: "none",
+              }}
+            >
+              ← Main site
+            </Link>
+            <a
+              href="https://github.com/lonely-v3n1x"
+              target="_blank"
+              rel="noreferrer"
+              style={{
+                fontFamily: "var(--font-dm-mono)",
+                fontSize: "0.66rem",
+                letterSpacing: "0.1em",
+                textTransform: "uppercase",
                 color: "var(--paper)",
               }}
             >
-              YS
-            </Link>
-            <div style={{ display: "flex", gap: "1.5rem", alignItems: "center" }}>
-              <Link
-                href="/"
-                style={{
-                  fontFamily: "var(--font-dm-mono)",
-                  fontSize: "0.7rem",
-                  letterSpacing: "0.1em",
-                  textTransform: "uppercase",
-                  color: "var(--night)",
-                  background: "var(--acid)",
-                  borderRadius: 999,
-                  padding: "0.5rem 1rem",
-                  textDecoration: "none",
-                }}
-              >
-                ← Main site
-              </Link>
-              <a
-                href="https://github.com/lonely-v3n1x"
-                target="_blank"
-                rel="noreferrer"
-                style={{
-                  fontFamily: "var(--font-dm-mono)",
-                  fontSize: "0.7rem",
-                  letterSpacing: "0.1em",
-                  textTransform: "uppercase",
-                  color: "var(--paper)",
-                }}
-              >
-                GitHub
-              </a>
-            </div>
-          </nav>
-        </header>
+              GitHub
+            </a>
+          </div>
+        </nav>
+      </header>
 
-        <main style={{ padding: "clamp(4rem, 8vw, 12rem) clamp(1rem, 5vw, 2rem)" }}>
-          {/* Hero / intro */}
-          <section style={{
-            marginBottom: "clamp(4rem, 8vw, 8rem)",
-          }}>
-            <div style={{ display: "flex", alignItems: "center", gap: "clamp(1rem, 3vw, 2rem)", flexWrap: "wrap" }}>
+      <main
+        style={{
+          maxWidth: "56rem",
+          margin: "0 auto",
+          padding: "clamp(4.5rem, 6vw, 5.5rem) clamp(1rem, 4vw, 2rem) 2.5rem",
+        }}
+      >
+        {/* Hero / intro */}
+        <section style={{ marginBottom: "2.25rem" }}>
+          <div style={{ display: "flex", alignItems: "center", gap: "1rem", flexWrap: "wrap" }}>
             <Image
               src={staticProfile.avatarUrl}
-              alt="Portrait of Yussif Sare, frontend developer"
-              width={160}
-              height={160}
+              alt="Portrait of Yussif Sare, full-stack and systems developer"
+              width={72}
+              height={72}
               priority
               style={{
-                width: "clamp(96px, 18vw, 160px)",
-                height: "clamp(96px, 18vw, 160px)",
+                width: 72,
+                height: 72,
                 objectFit: "cover",
                 borderRadius: "50%",
                 border: "2px solid var(--line)",
@@ -180,7 +268,7 @@ export default function ProPage() {
               style={{
                 margin: 0,
                 fontFamily: "var(--font-archivo-black)",
-                fontSize: "clamp(3rem, 8vw, 5rem)",
+                fontSize: "clamp(1.75rem, 4vw, 2.5rem)",
                 lineHeight: 1,
                 letterSpacing: "-0.03em",
                 color: "var(--paper)",
@@ -188,931 +276,268 @@ export default function ProPage() {
             >
               Yussif Sare
             </h1>
-            </div>
+          </div>
+          <p
+            style={{
+              margin: "0.75rem 0 0",
+              maxWidth: "58ch",
+              fontFamily: "var(--font-dm-mono)",
+              fontSize: "0.85rem",
+              lineHeight: 1.5,
+              color: FAINT,
+            }}
+          >
+            {staticProfile.bio}
+          </p>
+        </section>
+
+        {/* Education */}
+        <section id="education" style={{ marginBottom: "2.25rem" }}>
+          <div style={{ display: "grid", gap: "0.4rem", marginBottom: "1.1rem" }}>
+            <span style={kickerStyle}>02 / Education</span>
+            <h2 style={h2Style}>
+              Schooled <span style={{ color: "var(--red)" }}>Here</span>
+            </h2>
+          </div>
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: "clamp(5.5rem, 14vw, 9rem) minmax(0, 1fr)",
+              columnGap: "1.25rem",
+              alignItems: "start",
+            }}
+          >
             <p
               style={{
-                margin: "1.5rem 0 0",
-                maxWidth: "48ch",
+                margin: 0,
                 fontFamily: "var(--font-dm-mono)",
-                fontSize: "0.95rem",
-                lineHeight: 1.6,
-                color: "color-mix(in srgb, var(--paper) 40%, transparent)",
+                fontSize: "0.66rem",
+                lineHeight: 1.45,
+                letterSpacing: "0.12em",
+                textTransform: "uppercase",
+                color: MUTED,
               }}
             >
-              {staticProfile.bio}
+              <span style={{ color: "var(--red)" }}>2025 — 2028</span>
+              <span> · Expected</span>
             </p>
-          </section>
-
-          {/* Education */}
-          <section id="education" style={{ marginBottom: "clamp(4rem, 8vw, 8rem)" }}>
-            <div style={{ display: "grid", gap: "0.9rem", marginBottom: "clamp(2rem, 4vw, 3rem)" }}>
-              <span
-                style={{
-                  fontFamily: "var(--font-dm-mono)",
-                  fontSize: "0.7rem",
-                  letterSpacing: "0.2em",
-                  textTransform: "uppercase",
-                  color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                }}
-              >
-                02 / Education
-              </span>
-              <h2
-                style={{
-                  margin: 0,
-                  fontFamily: "var(--font-archivo-black)",
-                  fontSize: "clamp(2.25rem, 7vw, 5.5rem)",
-                  lineHeight: 0.86,
-                  letterSpacing: "-0.035em",
-                  textTransform: "uppercase",
-                }}
-              >
-                Schooled
-                <br />
-                <span style={{ color: "var(--red)" }}>Here</span>
-              </h2>
+            <div style={{ display: "grid", gap: "0.35rem" }}>
+              <h3 style={h3Style}>HND Computer Science</h3>
+              <p style={noteStyle}>Accra Technical University, Accra — Ghana.</p>
             </div>
-            <div
-              style={{
-                display: "grid",
-                gridTemplateColumns: "clamp(5.5rem, 14vw, 10rem) minmax(0, 1fr)",
-                columnGap: "clamp(1rem, 2.5vw, 2.25rem)",
-                alignItems: "start",
-              }}
-            >
-              <p
+          </div>
+        </section>
+
+        {/* Selected Work */}
+        <section id="selected-work" style={{ marginBottom: "2.25rem" }}>
+          <header style={{ display: "grid", gap: "0.4rem", marginBottom: "1.1rem" }}>
+            <span style={kickerStyle}>Selected Work — {selectedWorkRepos.length} repos</span>
+            <h2 style={h2Style}>
+              Selected <span style={{ color: "var(--red)" }}>Work</span>
+            </h2>
+          </header>
+
+          <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
+            {selectedWorkRepos.map((repo) => (
+              <li
+                key={repo.id}
                 style={{
-                  fontFamily: "var(--font-dm-mono)",
-                  fontSize: "0.68rem",
-                  lineHeight: 1.5,
-                  letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                  color: "color-mix(in srgb, var(--paper) 54%, transparent)",
+                  marginBottom: "0.25rem",
+                  borderBottom: "1px solid var(--line)",
                 }}
               >
-                <span style={{ color: "var(--red)" }}>2025 — 2028</span>
-                <span> · Expected</span>
-              </p>
-              <div style={{ display: "grid", gap: "0.85rem" }}>
-                <h3
+                <a
+                  href={repo.url}
+                  target="_blank"
+                  rel="noreferrer"
                   style={{
-                    margin: 0,
-                    fontFamily: "var(--font-archivo-black)",
-                    fontSize: "clamp(1.35rem, 3.2vw, 2.35rem)",
-                    lineHeight: 0.98,
-                    letterSpacing: "-0.025em",
-                    textTransform: "uppercase",
-                    color: "var(--paper)",
+                    display: "grid",
+                    gridTemplateColumns: "2.25rem minmax(0, 1fr) 1.5rem",
+                    gap: "0.85rem",
+                    alignItems: "start",
+                    padding: "0.85rem 0 0.85rem 0.5rem",
                   }}
                 >
-                  HND Computer Science
-                </h3>
-                <p
-                  style={{
-                    maxWidth: "52ch",
-                    margin: 0,
-                    fontSize: "0.95rem",
-                    lineHeight: 1.6,
-                    color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                  }}
-                >
-                  Accra Technical University, Accra — Ghana.
-                </p>
-              </div>
-            </div>
-          </section>
-
-          {/* Selected Work */}
-          <section id="selected-work" style={{ marginBottom: "clamp(4rem, 8vw, 8rem)" }}>
-            <header
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                alignItems: "flex-end",
-                justifyContent: "space-between",
-                gap: "1.5rem",
-                marginBottom: "clamp(2.5rem, 5vw, 4rem)",
-              }}
-            >
-              <div style={{ display: "grid", gap: "0.9rem" }}>
-                <span
-                  style={{
-                    fontFamily: "var(--font-dm-mono)",
-                    fontSize: "0.7rem",
-                    letterSpacing: "0.2em",
-                    textTransform: "uppercase",
-                    color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                  }}
-                >
-                  Selected Work — {selectedWorkRepos.length} repos
-                </span>
-                <h2
-                  style={{
-                    margin: 0,
-                    fontFamily: "var(--font-archivo-black)",
-                    fontSize: "clamp(2.25rem, 7vw, 5.5rem)",
-                    lineHeight: 0.86,
-                    letterSpacing: "-0.035em",
-                    textTransform: "uppercase",
-                  }}
-                >
-                  Selected
-                  <br />
-                  <span style={{ color: "var(--red)" }}>Work</span>
-                </h2>
-              </div>
-            </header>
-
-            <ul style={{ listStyle: "none", margin: 0, padding: 0 }}>
-              {selectedWorkRepos.map((repo) => (
-                <li
-                  key={repo.id}
-                  style={{
-                    marginBottom: "clamp(1.5rem, 4vw, 2.5rem)",
-                    paddingBottom: "clamp(1.5rem, 4vw, 2.5rem)",
-                    borderBottom: "1px solid var(--line)",
-                  }}
-                >
-                  <a
-                    href={repo.url}
-                    target="_blank"
-                    rel="noreferrer"
+                  <span
                     style={{
-                      display: "grid",
-                      gridTemplateColumns: "3rem minmax(0, 1fr) 2.75rem",
-                      gap: "clamp(0.75rem, 2vw, 2rem)",
-                      alignItems: "start",
-                      padding: "clamp(1.25rem, 2.6vw, 2rem) 0 clamp(1.25rem, 2.6vw, 2rem) clamp(0.75rem, 1.6vw, 1.25rem)",
+                      fontFamily: "var(--font-dm-mono)",
+                      fontSize: "0.75rem",
+                      letterSpacing: "0.1em",
+                      color: MUTED,
                     }}
                   >
+                    {String(repo.rank ?? repo.id).padStart(2, "0")}
+                  </span>
+
+                  <span style={{ display: "grid", gap: "0.35rem" }}>
+                    <span style={{ ...kickerStyle, fontSize: "0.62rem" }}>
+                      {repo.genre || "Project"}
+                    </span>
                     <span
                       style={{
-                        fontFamily: "var(--font-dm-mono)",
-                        fontSize: "0.8rem",
-                        letterSpacing: "0.1em",
-                        color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                      }}
-                    >
-                      {String(repo.rank ?? repo.id).padStart(2, "0")}
-                    </span>
-
-                    <span style={{ display: "grid", gap: "0.6rem" }}>
-                      <span
-                        style={{
-                          fontFamily: "var(--font-dm-mono)",
-                          fontSize: "0.7rem",
-                          letterSpacing: "0.2em",
-                          textTransform: "uppercase",
-                          color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                        }}
-                      >
-                        {repo.genre || "Project"}
-                      </span>
-
-                      <span
-                        style={{
-                          fontFamily: "var(--font-archivo-black)",
-                          fontSize: "clamp(1.4rem, 3.4vw, 2.5rem)",
-                          lineHeight: 0.95,
-                          letterSpacing: "-0.02em",
-                          textTransform: "uppercase",
-                          color: "var(--paper)",
-                        }}
-                      >
-                        {repo.name}
-                      </span>
-
-                      <span
-                        style={{
-                          maxWidth: "48ch",
-                          fontSize: "0.95rem",
-                          lineHeight: 1.55,
-                          color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                        }}
-                      >
-                        {repo.description}
-                      </span>
-
-                      <span
-                        style={{
-                          display: "flex",
-                          flexWrap: "wrap",
-                          alignItems: "center",
-                          gap: "0.9rem",
-                          fontFamily: "var(--font-dm-mono)",
-                          fontSize: "0.68rem",
-                          letterSpacing: "0.14em",
-                          textTransform: "uppercase",
-                          color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                        }}
-                        >
-                        <span style={{ display: "inline-flex", alignItems: "center", gap: "0.45rem" }}>
-                          <span
-                            style={{
-                              width: "8px",
-                              height: "8px",
-                              background:
-                                repo.language === "TypeScript" || repo.language === "Python"
-                                  ? "var(--cobalt)"
-                                  : repo.language === "Java"
-                                  ? "var(--red)"
-                                  : repo.language === "C" || repo.language === "C++"
-                                  ? "var(--acid)"
-                                  : repo.language === "PHP"
-                                  ? "var(--paper)"
-                                  : "var(--line)",
-                            }}
-                          />
-                          {repo.language || "Unknown"}
-                        </span>
-                        <span aria-hidden="true">|</span>
-                        <span style={{ color: repo.stars > 0 ? "var(--acid)" : "color-mix(in srgb, var(--paper) 54%, transparent)" }}>
-                          ★ {repo.stars}
-                        </span>
-                      </span>
-                    </span>
-
-                    <span
-                      style={{
-                        justifySelf: "end",
-                        fontSize: "1.6rem",
-                        lineHeight: 1,
+                        fontFamily: "var(--font-archivo-black)",
+                        fontSize: "clamp(1.05rem, 2vw, 1.3rem)",
+                        lineHeight: 1.02,
+                        letterSpacing: "-0.02em",
+                        textTransform: "uppercase",
                         color: "var(--paper)",
                       }}
                     >
-                      →
+                      {repo.name}
                     </span>
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </section>
+                    <span style={noteStyle}>{repo.description}</span>
+                    <span
+                      style={{
+                        display: "flex",
+                        flexWrap: "wrap",
+                        alignItems: "center",
+                        gap: "0.65rem",
+                        fontFamily: "var(--font-dm-mono)",
+                        fontSize: "0.64rem",
+                        letterSpacing: "0.12em",
+                        textTransform: "uppercase",
+                        color: MUTED,
+                      }}
+                    >
+                      <span style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem" }}>
+                        <span
+                          style={{
+                            width: "7px",
+                            height: "7px",
+                            background:
+                              repo.language === "TypeScript" || repo.language === "Python"
+                                ? "var(--cobalt)"
+                                : repo.language === "Java"
+                                ? "var(--red)"
+                                : repo.language === "C" || repo.language === "C++"
+                                ? "var(--acid)"
+                                : repo.language === "PHP"
+                                ? "var(--paper)"
+                                : "var(--line)",
+                          }}
+                        />
+                        {repo.language || "Unknown"}
+                      </span>
+                      <span aria-hidden="true">|</span>
+                      <span style={{ color: repo.stars > 0 ? "var(--acid)" : MUTED }}>
+                        ★ {repo.stars}
+                      </span>
+                    </span>
+                  </span>
 
-          {/* Experience Timeline */}
-          <section id="experience" style={{ marginBottom: "clamp(4rem, 8vw, 8rem)" }}>
-            <header
-              style={{
-                display: "flex",
-                flexWrap: "wrap",
-                alignItems: "flex-end",
-                justifyContent: "space-between",
-                gap: "1.5rem",
-                marginBottom: "clamp(2.75rem, 6vw, 4.5rem)",
-              }}
-            >
-              <div style={{ display: "grid", gap: "0.9rem" }}>
+                  <span style={{ justifySelf: "end", fontSize: "1.1rem", lineHeight: 1, color: "var(--paper)" }}>
+                    →
+                  </span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {/* Experience Timeline */}
+        <section id="experience" style={{ marginBottom: "2.25rem" }}>
+          <header style={{ display: "grid", gap: "0.4rem", marginBottom: "1.1rem" }}>
+            <span style={kickerStyle}>03 / Experience — {EXPERIENCE_ITEMS.length} entries</span>
+            <h2 style={h2Style}>
+              The <span style={{ color: "var(--red)" }}>Long</span> Way Round
+            </h2>
+          </header>
+
+          <ol style={{ listStyle: "none", margin: 0, padding: 0, display: "grid", gap: "1.35rem" }}>
+            {EXPERIENCE_ITEMS.map((item) => (
+              <li
+                key={item.id}
+                style={{
+                  position: "relative",
+                  display: "grid",
+                  gridTemplateColumns: "clamp(5.5rem, 14vw, 9rem) minmax(0, 1fr)",
+                  columnGap: "1.25rem",
+                  alignItems: "start",
+                }}
+              >
                 <span
+                  aria-hidden="true"
                   style={{
-                    fontFamily: "var(--font-dm-mono)",
-                    fontSize: "0.7rem",
-                    letterSpacing: "0.2em",
-                    textTransform: "uppercase",
-                    color: "color-mix(in srgb, var(--paper) 54%, transparent)",
+                    position: "absolute",
+                    left: "clamp(5.5rem, 14vw, 9rem)",
+                    top: "0.28rem",
+                    width: "8px",
+                    height: "8px",
+                    marginLeft: "-4px",
+                    background: "var(--night)",
+                    border: "1px solid var(--red)",
                   }}
-                >
-                  03 / Experience — 6 entries
-                </span>
-                <h2
+                />
+                <p
                   style={{
                     margin: 0,
-                    fontFamily: "var(--font-archivo-black)",
-                    fontSize: "clamp(2.25rem, 7vw, 5.5rem)",
-                    lineHeight: 0.86,
-                    letterSpacing: "-0.035em",
+                    fontFamily: "var(--font-dm-mono)",
+                    fontSize: "0.66rem",
+                    lineHeight: 1.45,
+                    letterSpacing: "0.12em",
                     textTransform: "uppercase",
+                    color: MUTED,
                   }}
                 >
-                  The
-                  <br />
-                  <span style={{ color: "var(--red)" }}>Long</span>
-                  <br />
-                  Way Round
-                </h2>
-              </div>
-            </header>
-
-            <ol style={{
-              listStyle: "none",
-              margin: 0,
-              padding: 0,
-              display: "grid",
-              gap: "clamp(2.25rem, 5vw, 3.5rem)",
-            }}>
-              <li style={{
-                position: "relative",
-                display: "grid",
-                gridTemplateColumns: "clamp(5.5rem, 14vw, 10rem) minmax(0, 1fr)",
-                columnGap: "clamp(1rem, 2.5vw, 2.25rem)",
-                alignItems: "start",
-              }}>
-                <span
-                  aria-hidden="true"
-                  style={{
-                    position: "absolute",
-                    left: "clamp(5.5rem, 14vw, 10rem)",
-                    top: "0.3rem",
-                    width: "9px",
-                    height: "9px",
-                    marginLeft: "-4.5px",
-                    background: "var(--night)",
-                    border: "1px solid var(--red)",
-                  }}
-                />
-                <p style={{
-                  fontFamily: "var(--font-dm-mono)",
-                  fontSize: "0.68rem",
-                  lineHeight: 1.5,
-                  letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                  color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                }}>
-                  <span style={{ color: "var(--red)" }}>2026</span>
-                  <span> — Intern</span>
+                  <span style={{ color: "var(--red)" }}>{item.period}</span>
+                  <span>{item.sub}</span>
                 </p>
-                <div style={{ display: "grid", gap: "0.85rem" }}>
-                  <h3
-                    style={{
-                      margin: 0,
-                      fontFamily: "var(--font-archivo-black)",
-                      fontSize: "clamp(1.35rem, 3.2vw, 2.35rem)",
-                      lineHeight: 0.98,
-                      letterSpacing: "-0.025em",
-                      textTransform: "uppercase",
-                      color: "var(--paper)",
-                    }}
-                  >
-                    Software Intern
-                  </h3>
-                  <p
-                    style={{
-                      maxWidth: "52ch",
-                      margin: 0,
-                      fontSize: "0.95rem",
-                      lineHeight: 1.6,
-                      color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                    }}
-                  >
-                    Revelo Integrities Technology, Accra — Aug to Oct 2026. Building internal engineering tools; project details confidential under NDA.
-                  </p>
-                </div>
-              </li>
-
-              <li style={{
-                position: "relative",
-                display: "grid",
-                gridTemplateColumns: "clamp(5.5rem, 14vw, 10rem) minmax(0, 1fr)",
-                columnGap: "clamp(1rem, 2.5vw, 2.25rem)",
-                alignItems: "start",
-              }}>
-                <span
-                  aria-hidden="true"
-                  style={{
-                    position: "absolute",
-                    left: "clamp(5.5rem, 14vw, 10rem)",
-                    top: "0.3rem",
-                    width: "9px",
-                    height: "9px",
-                    marginLeft: "-4.5px",
-                    background: "var(--night)",
-                    border: "1px solid var(--red)",
-                  }}
-                />
-                <p style={{
-                  fontFamily: "var(--font-dm-mono)",
-                  fontSize: "0.68rem",
-                  lineHeight: 1.5,
-                  letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                  color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                }}>
-                  <span style={{ color: "var(--red)" }}>2024 — 2025</span>
-                  <span> · Ghana</span>
-                </p>
-                <div style={{ display: "grid", gap: "0.85rem" }}>
-                  <h3
-                    style={{
-                      margin: 0,
-                      fontFamily: "var(--font-archivo-black)",
-                      fontSize: "clamp(1.35rem, 3.2vw, 2.35rem)",
-                      lineHeight: 0.98,
-                      letterSpacing: "-0.025em",
-                      textTransform: "uppercase",
-                      color: "var(--paper)",
-                    }}
-                  >
-                    AI Data Annotator
-                  </h3>
-                  <p
-                    style={{
-                      maxWidth: "52ch",
-                      margin: 0,
-                      fontSize: "0.95rem",
-                      lineHeight: 1.6,
-                      color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                    }}
-                  >
-                    Datamaker Ghana, Jun 2024 to Dec 2025. Bounding boxes, segmentation, and difficult PCD 3D labelling for ML training data — certified.
-                  </p>
-                </div>
-              </li>
-
-              <li style={{
-                position: "relative",
-                display: "grid",
-                gridTemplateColumns: "clamp(5.5rem, 14vw, 10rem) minmax(0, 1fr)",
-                columnGap: "clamp(1rem, 2.5vw, 2.25rem)",
-                alignItems: "start",
-              }}>
-                <span
-                  aria-hidden="true"
-                  style={{
-                    position: "absolute",
-                    left: "clamp(5.5rem, 14vw, 10rem)",
-                    top: "0.3rem",
-                    width: "9px",
-                    height: "9px",
-                    marginLeft: "-4.5px",
-                    background: "var(--night)",
-                    border: "1px solid var(--red)",
-                  }}
-                />
-
-                <p style={{
-                  fontFamily: "var(--font-dm-mono)",
-                  fontSize: "0.68rem",
-                  lineHeight: 1.5,
-                  letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                  color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                }}>
-                  <span style={{ color: "var(--red)" }}>2025 — 2026</span>
-                  <span> — ATU · Level 200</span>
-                </p>
-
-                <div style={{
-                  display: "grid",
-                  gap: "0.85rem",
-                }}>
-                  <h3
-                    style={{
-                      margin: 0,
-                      fontFamily: "var(--font-archivo-black)",
-                      fontSize: "clamp(1.35rem, 3.2vw, 2.35rem)",
-                      lineHeight: 0.98,
-                      letterSpacing: "-0.025em",
-                      textTransform: "uppercase",
-                      color: "var(--paper)",
-                    }}
-                  >
-                    Web Development
-                  </h3>
-                  <p
-                    style={{
-                      maxWidth: "52ch",
-                      margin: 0,
-                      fontSize: "0.95rem",
-                      lineHeight: 1.6,
-                      color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                    }}
-                  >
-                    Accra Technical University. Semesters of broken layouts, semantically nested everything, and the lesson that structure has to come before style ever touches it.
-                  </p>
-
-                  <span style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-                    <span
-                      style={{
-                        padding: "0.25rem 0.5rem",
-                        border: "1px solid var(--line)",
-                        fontFamily: "var(--font-dm-mono)",
-                        fontSize: "0.62rem",
-                        letterSpacing: "0.14em",
-                        textTransform: "uppercase",
-                        color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                      }}
-                    >
-                      HTML
-                    </span>
-                    <span
-                      style={{
-                        padding: "0.25rem 0.5rem",
-                        border: "1px solid var(--line)",
-                        fontFamily: "var(--font-dm-mono)",
-                        fontSize: "0.62rem",
-                        letterSpacing: "0.14em",
-                        textTransform: "uppercase",
-                        color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                      }}
-                    >
-                      CSS
-                    </span>
-                    <span
-                      style={{
-                        padding: "0.25rem 0.5rem",
-                        border: "1px solid var(--line)",
-                        fontFamily: "var(--font-dm-mono)",
-                        fontSize: "0.62rem",
-                        letterSpacing: "0.14em",
-                        textTransform: "uppercase",
-                        color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                      }}
-                    >
-                      JavaScript
-                    </span>
+                <div style={{ display: "grid", gap: "0.4rem" }}>
+                  <h3 style={h3Style}>{item.title}</h3>
+                  <p style={noteStyle}>{item.note}</p>
+                  <span style={{ display: "flex", flexWrap: "wrap", gap: "0.4rem" }}>
+                    {item.tags.map((tag) => (
+                      <span key={tag} style={tagStyle}>
+                        {tag}
+                      </span>
+                    ))}
                   </span>
                 </div>
               </li>
+            ))}
+          </ol>
+        </section>
 
-              <li style={{
-                position: "relative",
-                display: "grid",
-                gridTemplateColumns: "clamp(5.5rem, 14vw, 10rem) minmax(0, 1fr)",
-                columnGap: "clamp(1rem, 2.5vw, 2.25rem)",
-                alignItems: "start",
-              }}>
-                <span
-                  aria-hidden="true"
-                  style={{
-                    position: "absolute",
-                    left: "clamp(5.5rem, 14vw, 10rem)",
-                    top: "0.3rem",
-                    width: "9px",
-                    height: "9px",
-                    marginLeft: "-4.5px",
-                    background: "var(--night)",
-                    border: "1px solid var(--red)",
-                  }}
-                />
+        {/* Skills Groups */}
+        <SkillsGroup title="Languages" items={["TypeScript", "JavaScript", "Python", "C / C++"]} />
+        <SkillsGroup
+          title="Frameworks & Edge"
+          items={["React", "Next.js", "Cloudflare Workers / D1", "GSAP"]}
+        />
+        <SkillsGroup
+          title="Tools & Systems"
+          items={["Git", "Linux / Bash / Neovim", "CMake / ONNX / WASM", "GitHub"]}
+        />
+        <SkillsGroup title="Data & AI" items={["Bounding Box", "Segmentation", "3D Point Cloud"]} />
+        <SkillsGroup
+          title="Certifications"
+          items={["Certified Data Labeling Specialist — Datamaker (2023)"]}
+        />
 
-                <p style={{
-                  fontFamily: "var(--font-dm-mono)",
-                  fontSize: "0.68rem",
-                  lineHeight: 1.5,
-                  letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                  color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                }}>
-                  <span style={{ color: "var(--red)" }}>2020</span>
-                  <span> — Terminal</span>
-                </p>
-
-                <div style={{
-                  display: "grid",
-                  gap: "0.85rem",
-                }}>
-                  <h3
-                    style={{
-                      margin: 0,
-                      fontFamily: "var(--font-archivo-black)",
-                      fontSize: "clamp(1.35rem, 3.2vw, 2.35rem)",
-                      lineHeight: 0.98,
-                      letterSpacing: "-0.025em",
-                      textTransform: "uppercase",
-                      color: "var(--paper)",
-                    }}
-                  >
-                    First CLI Contact
-                  </h3>
-                  <p
-                    style={{
-                      maxWidth: "52ch",
-                      margin: 0,
-                      fontSize: "0.95rem",
-                      lineHeight: 1.6,
-                      color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                    }}
-                  >
-                    The first time a terminal actually answered back. Git, npm, remote deploys by command line — and a 2am build failure I had absolutely not earned yet.
-                  </p>
-
-                  <span style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-                    <span
-                      style={{
-                        padding: "0.25rem 0.5rem",
-                        border: "1px solid var(--line)",
-                        fontFamily: "var(--font-dm-mono)",
-                        fontSize: "0.62rem",
-                        letterSpacing: "0.14em",
-                        textTransform: "uppercase",
-                        color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                      }}
-                    >
-                      Bash
-                    </span>
-                    <span
-                      style={{
-                        padding: "0.25rem 0.5rem",
-                        border: "1px solid var(--line)",
-                        fontFamily: "var(--font-dm-mono)",
-                        fontSize: "0.62rem",
-                        letterSpacing: "0.14em",
-                        textTransform: "uppercase",
-                        color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                      }}
-                    >
-                      Git
-                    </span>
-                    <span
-                      style={{
-                        padding: "0.25rem 0.5rem",
-                        border: "1px solid var(--line)",
-                        fontFamily: "var(--font-dm-mono)",
-                        fontSize: "0.62rem",
-                        letterSpacing: "0.14em",
-                        textTransform: "uppercase",
-                        color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                      }}
-                    >
-                      npm
-                    </span>
-                  </span>
-                </div>
-              </li>
-
-              <li style={{
-                position: "relative",
-                display: "grid",
-                gridTemplateColumns: "clamp(5.5rem, 14vw, 10rem) minmax(0, 1fr)",
-                columnGap: "clamp(1rem, 2.5vw, 2.25rem)",
-                alignItems: "start",
-              }}>
-                <span
-                  aria-hidden="true"
-                  style={{
-                    position: "absolute",
-                    left: "clamp(5.5rem, 14vw, 10rem)",
-                    top: "0.3rem",
-                    width: "9px",
-                    height: "9px",
-                    marginLeft: "-4.5px",
-                    background: "var(--night)",
-                    border: "1px solid var(--red)",
-                  }}
-                />
-
-                <p style={{
-                  fontFamily: "var(--font-dm-mono)",
-                  fontSize: "0.68rem",
-                  lineHeight: 1.5,
-                  letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                  color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                }}>
-                  <span style={{ color: "var(--red)" }}>2024</span>
-                  <span> — Season 01</span>
-                </p>
-
-                <div style={{
-                  display: "grid",
-                  gap: "0.85rem",
-                }}>
-                  <h3
-                    style={{
-                      margin: 0,
-                      fontFamily: "var(--font-archivo-black)",
-                      fontSize: "clamp(1.35rem, 3.2vw, 2.35rem)",
-                      lineHeight: 0.98,
-                      letterSpacing: "-0.025em",
-                      textTransform: "uppercase",
-                      color: "var(--paper)",
-                    }}
-                  >
-                    Frontend Motion
-                  </h3>
-                  <p
-                    style={{
-                      maxWidth: "52ch",
-                      margin: 0,
-                      fontSize: "0.95rem",
-                      lineHeight: 1.6,
-                      color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                    }}
-                  >
-                    Where static layouts stopped being enough. GSAP timelines, scroll-linked sequences, easing discipline — and the rule that every one of them dies for reduced motion.
-                  </p>
-
-                  <span style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-                    <span
-                      style={{
-                        padding: "0.25rem 0.5rem",
-                        border: "1px solid var(--line)",
-                        fontFamily: "var(--font-dm-mono)",
-                        fontSize: "0.62rem",
-                        letterSpacing: "0.14em",
-                        textTransform: "uppercase",
-                        color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                      }}
-                    >
-                      GSAP
-                    </span>
-                    <span
-                      style={{
-                        padding: "0.25rem 0.5rem",
-                        border: "1px solid var(--line)",
-                        fontFamily: "var(--font-dm-mono)",
-                        fontSize: "0.62rem",
-                        letterSpacing: "0.14em",
-                        textTransform: "uppercase",
-                        color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                      }}
-                    >
-                      ScrollTrigger
-                    </span>
-                    <span
-                      style={{
-                        padding: "0.25rem 0.5rem",
-                        border: "1px solid var(--line)",
-                        fontFamily: "var(--font-dm-mono)",
-                        fontSize: "0.62rem",
-                        letterSpacing: "0.14em",
-                        textTransform: "uppercase",
-                        color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                      }}
-                    >
-                      Motion
-                    </span>
-                  </span>
-                </div>
-              </li>
-
-              <li style={{
-                position: "relative",
-                display: "grid",
-                gridTemplateColumns: "clamp(5.5rem, 14vw, 10rem) minmax(0, 1fr)",
-                columnGap: "clamp(1rem, 2.5vw, 2.25rem)",
-                alignItems: "start",
-              }}>
-                <span
-                  aria-hidden="true"
-                  style={{
-                    position: "absolute",
-                    left: "clamp(5.5rem, 14vw, 10rem)",
-                    top: "0.3rem",
-                    width: "9px",
-                    height: "9px",
-                    marginLeft: "-4.5px",
-                    background: "var(--night)",
-                    border: "1px solid var(--red)",
-                  }}
-                />
-
-                <p style={{
-                  fontFamily: "var(--font-dm-mono)",
-                  fontSize: "0.68rem",
-                  lineHeight: 1.5,
-                  letterSpacing: "0.14em",
-                  textTransform: "uppercase",
-                  color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                }}>
-                  <span style={{ color: "var(--red)" }}>2026</span>
-                  <span> — Now</span>
-                </p>
-
-                <div style={{
-                  display: "grid",
-                  gap: "0.85rem",
-                }}>
-                  <h3
-                    style={{
-                      margin: 0,
-                      fontFamily: "var(--font-archivo-black)",
-                      fontSize: "clamp(1.35rem, 3.2vw, 2.35rem)",
-                      lineHeight: 0.98,
-                      letterSpacing: "-0.025em",
-                      textTransform: "uppercase",
-                      color: "var(--paper)",
-                    }}
-                  >
-                    Open For Work
-                  </h3>
-                  <p
-                    style={{
-                      maxWidth: "52ch",
-                      margin: 0,
-                      fontSize: "0.95rem",
-                      lineHeight: 1.6,
-                      color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                    }}
-                  >
-                    Looking for a frontend role where craft counts: motion, accessibility, and a team that reads the brief twice before shipping once.
-                  </p>
-
-                  <span style={{ display: "flex", flexWrap: "wrap", gap: "0.5rem" }}>
-                    <span
-                      style={{
-                        padding: "0.25rem 0.5rem",
-                        border: "1px solid var(--line)",
-                        fontFamily: "var(--font-dm-mono)",
-                        fontSize: "0.62rem",
-                        letterSpacing: "0.14em",
-                        textTransform: "uppercase",
-                        color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                      }}
-                    >
-                      Available
-                    </span>
-                    <span
-                      style={{
-                        padding: "0.25rem 0.5rem",
-                        border: "1px solid var(--line)",
-                        fontFamily: "var(--font-dm-mono)",
-                        fontSize: "0.62rem",
-                        letterSpacing: "0.14em",
-                        textTransform: "uppercase",
-                        color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                      }}
-                    >
-                      Remote
-                    </span>
-                    <span
-                      style={{
-                        padding: "0.25rem 0.5rem",
-                        border: "1px solid var(--line)",
-                        fontFamily: "var(--font-dm-mono)",
-                        fontSize: "0.62rem",
-                        letterSpacing: "0.14em",
-                        textTransform: "uppercase",
-                        color: "color-mix(in srgb, var(--paper) 54%, transparent)",
-                      }}
-                    >
-                      Frontend
-                    </span>
-                  </span>
-                </div>
-              </li>
-            </ol>
-          </section>
-
-          {/* Skills Groups */}
-          <SkillsGroup
-            title="Languages"
-            items={[
-              { name: "TypeScript" },
-              { name: "JavaScript" },
-              { name: "Python" },
-              { name: "C / C++" },
-            ]}
-          />
-          <SkillsGroup
-            title="Frameworks & Edge"
-            items={[
-              { name: "React" },
-              { name: "Next.js" },
-              { name: "Cloudflare Workers / D1" },
-              { name: "GSAP" },
-            ]}
-          />
-          <SkillsGroup
-            title="Tools & Systems"
-            items={[
-              { name: "Git" },
-              { name: "Linux / Bash / Neovim" },
-              { name: "CMake / ONNX / WASM" },
-              { name: "GitHub" },
-            ]}
-          />
-          <SkillsGroup
-            title="Data & AI"
-            items={[
-              { name: "Bounding Box" },
-              { name: "Segmentation" },
-              { name: "3D Point Cloud" },
-            ]}
-          />
-          <SkillsGroup
-            title="Certifications"
-            items={[
-              { name: "Certified Data Labeling Specialist — Datamaker (2023)" },
-            ]}
-          />
-        </main>
-
-        <footer style={{
-          marginTop: "clamp(4rem, 8vw, 8rem)",
-          padding: "clamp(2rem, 4vw, 3rem) 0",
-          borderTop: "1px solid var(--line)",
-          textAlign: "center",
-        }}>
+        <footer
+          style={{
+            marginTop: "2rem",
+            padding: "1.25rem 0",
+            borderTop: "1px solid var(--line)",
+            textAlign: "center",
+          }}
+        >
           <p
             style={{
               margin: 0,
               fontFamily: "var(--font-dm-mono)",
-              fontSize: "0.7rem",
-              lineHeight: 1.8,
-              color: "color-mix(in srgb, var(--paper) 40%, transparent)",
+              fontSize: "0.68rem",
+              lineHeight: 1.6,
+              color: FAINT,
             }}
           >
             Built with {staticProfile.username}.{" "}
-            <Link
-              href="/"
-              style={{
-                color: "var(--red)",
-                textDecoration: "underline",
-              }}
-            >
+            <Link href="/" style={{ color: "var(--red)", textDecoration: "underline" }}>
               Back home
             </Link>
           </p>
         </footer>
+      </main>
     </>
   );
 }
