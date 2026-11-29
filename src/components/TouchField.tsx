@@ -235,7 +235,8 @@ export default function TouchField() {
       });
       if (repaint && w > 0) paintBase();
       for (const p of particles) {
-        p.tint = mix(p.tint, p.target, ease);        p.vx *= decay;
+        p.tint = mix(p.tint, p.target, ease);
+        p.vx *= decay;
         p.vy *= decay;
         p.vy -= DRIFT * mood.drift * dt;
         p.x += p.vx * dt * 60;

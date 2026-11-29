@@ -57,9 +57,10 @@ function ThreeFieldPlaceholder({ children }: { children?: ReactNode }) {
   );
 }
 
-export default function Hero() {
+export default function Hero({ ready = true }: { ready?: boolean }) {
   const rootRef = useRef<HTMLElement | null>(null);
   const titleRef = useRef<HTMLHeadingElement | null>(null);
+  const charsRef = useRef<HTMLSpanElement[]>([]);
 
   useGSAP(() => {
     const root = rootRef.current;
@@ -68,22 +69,10 @@ export default function Hero() {
 
     const source = Array.from(title.textContent ?? "").map((c) => (c === " " ? "\u00A0" : c));
     const chars = splitTextToChars(title);
+    charsRef.current = chars;
     for (const char of chars) char.style.display = "inline-block";
 
     if (isReducedMotion()) return;
-
-    const reveals = gsap.utils.toArray<HTMLElement>("[data-hero-reveal]", root);
-    gsap
-      .timeline({ defaults: { ease: "expo.out" } })
-      .from(chars, {
-        yPercent: 120,
-        rotateX: -48,
-        opacity: 0,
-        duration: 1.15,
-        stagger: 0.032,
-        transformOrigin: "50% 100%",
-      })
-      .from(reveals, { y: 26, opacity: 0, duration: 0.85, stagger: 0.08 }, "-=0.62");
 
     const pushers = chars.map((char) => ({
       x: gsap.quickTo(char, "x", { duration: 0.8, ease: "power3.out" }),
@@ -173,6 +162,36 @@ export default function Hero() {
 
   useMagnetic(rootRef);
   useRipple(rootRef);
+
+  useGSAP(
+    () => {
+      const root = rootRef.current;
+      const chars = charsRef.current;
+      if (!root || chars.length === 0 || isReducedMotion()) return;
+
+      const reveals = gsap.utils.toArray<HTMLElement>("[data-hero-reveal]", root);
+      if (!ready) {
+        gsap.set(chars, { opacity: 0 });
+        gsap.set(reveals, { opacity: 0 });
+        return;
+      }
+
+      gsap
+        .timeline({ defaults: { ease: "expo.out" } })
+        .fromTo(
+          chars,
+          { yPercent: 120, rotateX: -48, opacity: 0, transformOrigin: "50% 100%" },
+          { yPercent: 0, rotateX: 0, opacity: 1, duration: 1.15, stagger: 0.032, overwrite: true },
+        )
+        .fromTo(
+          reveals,
+          { y: 26, opacity: 0 },
+          { y: 0, opacity: 1, duration: 0.85, stagger: 0.08, overwrite: true },
+          "-=0.62",
+        );
+    },
+    { scope: rootRef, dependencies: [ready] },
+  );
 
   const [tiltReady, setTiltReady] = useState(false);
   const [tiltOn, setTiltOn] = useState(false);

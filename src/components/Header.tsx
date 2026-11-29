@@ -1,6 +1,7 @@
 "use client";
 
 import { useRef } from "react";
+import Link from "next/link";
 import { useMagnetic, useScrambleHover } from "./motion";
 
 const linkStyle: React.CSSProperties = {
@@ -84,7 +85,7 @@ export default function Header({ onOpenPalette }: { onOpenPalette?: () => void }
               ⌘K
             </button>
           ) : null}
-          <a
+          <Link
             href="/pro"
             data-magnetic
             data-scramble
@@ -98,7 +99,7 @@ export default function Header({ onOpenPalette }: { onOpenPalette?: () => void }
             }}
           >
             View Pro
-          </a>
+          </Link>
         </div>
       </nav>
     </header>

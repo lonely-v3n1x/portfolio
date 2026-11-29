@@ -32,7 +32,7 @@ export default function HomeClient({
         <TrailLayer />
         <Header onOpenPalette={() => setPaletteOpen(true)} />
         <main>
-          <Hero />
+          <Hero ready={bootDone} />
           <About initialProfile={initialProfile} />
           <SelectedWork initialRepos={initialRepos} />
           <Arsenal />

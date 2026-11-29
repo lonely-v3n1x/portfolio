@@ -268,7 +268,7 @@ function PreviewCard({ repo, visible }: { repo: SelectedWorkRepo | null; visible
           sizes="420px"
           style={{ objectFit: "cover" }}
         />
-      ) : repo?.previewUrl ? (
+      ) : visible && repo?.previewUrl ? (
         <iframe
           src={repo.previewUrl}
           title="Live preview"
@@ -282,7 +282,7 @@ function PreviewCard({ repo, visible }: { repo: SelectedWorkRepo | null; visible
   );
 }
 
-function WorkSheet({ repo, open, onClose }: { repo: SelectedWorkRepo | null; open: boolean; onClose: () => void }) {
+function WorkSheet({ repo, stars, open, onClose }: { repo: SelectedWorkRepo | null; stars: number; open: boolean; onClose: () => void }) {
   const sheetRef = useRef<HTMLDivElement>(null);
 
   useGSAP(() => {
@@ -429,7 +429,8 @@ function WorkSheet({ repo, open, onClose }: { repo: SelectedWorkRepo | null; ope
                 textDecoration: "none",
               }}
             >
-              {repo.url.includes("vercel.app") ? "Open site" : "Open repo"} ★ {repo.stars}
+              {!repo.url.includes("github.com") ? "Open site" : "Open repo"}
+              {stars > 0 ? ` ★ ${stars}` : ""}
             </a>
             <button
               type="button"
@@ -608,7 +609,12 @@ export default function SelectedWork({ initialRepos }: { initialRepos?: Repo[] }
         ))}
       </ul>
       <PreviewCard repo={preview} visible={previewVisible} />
-      <WorkSheet repo={sheet} open={sheetOpen} onClose={() => setSheetOpen(false)} />
+      <WorkSheet
+        repo={sheet}
+        stars={sheet ? (liveStars[sheet.name] ?? sheet.stars) : 0}
+        open={sheetOpen}
+        onClose={() => setSheetOpen(false)}
+      />
     </section>
   );
 }
