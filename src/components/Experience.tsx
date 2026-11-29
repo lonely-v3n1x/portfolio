@@ -31,7 +31,7 @@ const ENTRIES = [
   {
     id: "atu",
     year: "2025 — 2028",
-    label: "ATU · Level 200",
+    label: "ATU · Level 300",
     title: "Web Development",
     note: "Accra Technical University (HND Computer Science). Semesters of broken layouts, semantically nested everything, and the lesson that structure has to come before style ever touches it.",
     tags: ["HTML", "CSS", "JavaScript", "PHP"],

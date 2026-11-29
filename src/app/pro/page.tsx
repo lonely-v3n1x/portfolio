@@ -71,8 +71,8 @@ const EXPERIENCE_ITEMS = [
   },
   {
     id: "atu",
-    period: "2025 — 2026",
-    sub: " — ATU · Level 200",
+    period: "2025 — 2028",
+    sub: " — ATU · Level 300",
     title: "Web Development",
     note: "Accra Technical University. Semesters of broken layouts, semantically nested everything, and the lesson that structure has to come before style ever touches it.",
     tags: ["HTML", "CSS", "JavaScript"],
@@ -323,7 +323,7 @@ export default function ProPage() {
             </p>
             <div style={{ display: "grid", gap: "0.35rem" }}>
               <h3 style={h3Style}>HND Computer Science</h3>
-              <p style={noteStyle}>Accra Technical University, Accra — Ghana.</p>
+              <p style={noteStyle}>Accra Technical University, Accra — Ghana · Level 300.</p>
             </div>
           </div>
         </section>
