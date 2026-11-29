@@ -22,7 +22,7 @@ const AVATAR = "https://avatars.githubusercontent.com/u/48265597?v=4";
 
 const FACTS = [
   { key: "base", label: "Base", value: "Accra, Ghana", tone: "var(--acid)" },
-  { key: "focus", label: "Focus", value: "Frontend / Motion", tone: "var(--cobalt)" },
+  { key: "focus", label: "Focus", value: "Full-Stack / Systems", tone: "var(--cobalt)" },
   { key: "status", label: "Status", value: "Open to work", tone: "var(--red)" },
 ] as const;
 
@@ -362,9 +362,9 @@ const glareRef = useRef<HTMLSpanElement>(null);
                 textTransform: "uppercase",
               }}
             >
-              Frontend
+              Web &amp;
               <br />
-              <span style={{ color: "var(--red)" }}>Motion</span> From
+              <span style={{ color: "var(--red)" }}>Systems</span> From
               <br />
               Accra
             </h2>

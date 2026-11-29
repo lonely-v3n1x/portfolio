@@ -26,22 +26,25 @@ const dmMono = DM_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — Frontend Developer`,
+    default: `${SITE_NAME} — Full-Stack & Systems Developer`,
     template: `%s — ${SITE_NAME}`,
   },
   description:
-    "Yussif Sare, frontend developer from Accra, Ghana. Profile, arsenal, quests, and contact.",
+    "Yussif Sare, full-stack & systems developer from Accra, Ghana. Next.js, Cloudflare Workers, C/C++, ONNX/WASM, and GSAP.",
   keywords: [
     "Yussif Sare",
+    "full-stack developer",
+    "systems developer",
     "frontend developer",
     "web developer",
-    "frontend engineer",
     "Accra",
     "Ghana",
     "React",
     "Next.js",
+    "Cloudflare Workers",
+    "C99",
+    "WebAssembly",
     "GSAP",
-    "motion design",
     "portfolio",
   ],
   authors: [{ name: SITE_NAME, url: SITE_URL }],
@@ -50,9 +53,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    title: `${SITE_NAME} — Frontend Developer`,
+    title: `${SITE_NAME} — Full-Stack & Systems Developer`,
     description:
-      "Yussif Sare, frontend developer from Accra, Ghana. Profile, arsenal, quests, and contact.",
+      "Yussif Sare, full-stack & systems developer from Accra, Ghana. Next.js, Cloudflare Workers, C/C++, ONNX/WASM, and GSAP.",
     url: SITE_URL,
     locale: "en_US",
     images: [
@@ -60,15 +63,15 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: `${SITE_NAME} — Frontend Developer, Accra Ghana`,
+        alt: `${SITE_NAME} — Full-Stack & Systems Developer, Accra Ghana`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} — Frontend Developer`,
+    title: `${SITE_NAME} — Full-Stack & Systems Developer`,
     description:
-      "Yussif Sare, frontend developer from Accra, Ghana. Profile, arsenal, quests, and contact.",
+      "Yussif Sare, full-stack & systems developer from Accra, Ghana. Profile, arsenal, quests, and contact.",
     images: ["/opengraph-image"],
   },
   robots: {

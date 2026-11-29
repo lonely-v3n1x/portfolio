@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Yussif Sare — Frontend Developer";
+export const alt = "Yussif Sare — Full-Stack & Systems Developer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -86,12 +86,12 @@ export default function OpengraphImage() {
           style={{
             fontFamily: "monospace",
             fontSize: 26,
-            letterSpacing: "0.42em",
+            letterSpacing: "0.32em",
             textTransform: "uppercase",
             color: ACID,
           }}
         >
-          Frontend Developer
+          Full-Stack &amp; Systems Developer
         </span>
       </div>
 

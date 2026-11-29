@@ -13,9 +13,11 @@ const FAINT = "color-mix(in srgb, var(--paper) 32%, transparent)";
 const EASE = "cubic-bezier(0.22, 1, 0.36, 1)";
 
 const LANGUAGE_TONE: Record<string, string> = {
+  TypeScript: "var(--cobalt)",
   Python: "var(--cobalt)",
   Java: "var(--red)",
   C: "var(--acid)",
+  "C++": "var(--acid)",
   PHP: "var(--paper)",
 };
 

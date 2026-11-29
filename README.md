@@ -2,7 +2,7 @@
 
 My personal site. Animated homepage for humans, plain `/pro` page for recruiters.
 
-**Live:** [yussifsare.is-a.dev](https://yussifsare.is-a.dev) (fallback: [portfolio on Vercel](https://portfolio-vert-psi-99.vercel.app))
+**Live:** [yussifsare.is-a.dev](https://yussifsare.is-a.dev)
 
 ![Homepage hero with particle field](public/preview.png)
 

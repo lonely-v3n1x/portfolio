@@ -5,9 +5,9 @@ const personSchema = {
   "@type": "Person",
   name: SITE_NAME,
   url: `${SITE_URL}/`,
-  jobTitle: "Frontend Developer",
+  jobTitle: "Full-Stack & Systems Developer",
   description:
-    "Frontend developer from Accra, Ghana. Interfaces with weight, motion and intent.",
+    "Full-stack and systems developer from Accra, Ghana. Next.js, Cloudflare Workers, C/C++, ONNX/WASM, and GSAP.",
   address: {
     "@type": "PostalAddress",
     addressLocality: "Accra",
@@ -22,7 +22,7 @@ const websiteSchema = {
   name: SITE_NAME,
   url: `${SITE_URL}/`,
   description:
-    "Yussif Sare, frontend developer from Accra, Ghana. Profile, arsenal, quests, and contact.",
+    "Yussif Sare, full-stack & systems developer from Accra, Ghana. Profile, arsenal, quests, and contact.",
 };
 
 export default function JsonLd() {

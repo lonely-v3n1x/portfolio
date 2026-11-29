@@ -85,8 +85,8 @@ const SkillsGroup = ({
 };
 
 export const metadata: Metadata = {
-  title: "Yussif Sare — Profile",
-  description: "Yussif Sare — Frontend Developer. Profile, selected work, experience, and skills.",
+  title: "Profile",
+  description: "Yussif Sare — Full-Stack & Systems Developer. Profile, selected work, experience, and skills.",
 };
 
 export default function ProPage() {
@@ -186,7 +186,7 @@ export default function ProPage() {
                 color: "var(--paper)",
               }}
             >
-              {staticProfile.username}
+              Yussif Sare
             </h1>
             </div>
             <p
@@ -412,11 +412,11 @@ export default function ProPage() {
                               width: "8px",
                               height: "8px",
                               background:
-                                repo.language === "Python"
+                                repo.language === "TypeScript" || repo.language === "Python"
                                   ? "var(--cobalt)"
                                   : repo.language === "Java"
                                   ? "var(--red)"
-                                  : repo.language === "C"
+                                  : repo.language === "C" || repo.language === "C++"
                                   ? "var(--acid)"
                                   : repo.language === "PHP"
                                   ? "var(--paper)"
@@ -470,7 +470,7 @@ export default function ProPage() {
                     color: "color-mix(in srgb, var(--paper) 54%, transparent)",
                   }}
                 >
-                  03 / Experience — 4 entries
+                  03 / Experience — 6 entries
                 </span>
                 <h2
                   style={{
@@ -645,7 +645,7 @@ export default function ProPage() {
                   textTransform: "uppercase",
                   color: "color-mix(in srgb, var(--paper) 54%, transparent)",
                 }}>
-                  <span style={{ color: "var(--red)" }}>2019</span>
+                  <span style={{ color: "var(--red)" }}>2025 — 2026</span>
                   <span> — ATU · Level 200</span>
                 </p>
 
@@ -1049,23 +1049,24 @@ export default function ProPage() {
               { name: "TypeScript" },
               { name: "JavaScript" },
               { name: "Python" },
-              { name: "C" },
+              { name: "C / C++" },
             ]}
           />
           <SkillsGroup
-            title="Frameworks"
+            title="Frameworks & Edge"
             items={[
               { name: "React" },
               { name: "Next.js" },
-              { name: "Tailwind CSS" },
+              { name: "Cloudflare Workers / D1" },
               { name: "GSAP" },
             ]}
           />
           <SkillsGroup
-            title="Tools"
+            title="Tools & Systems"
             items={[
               { name: "Git" },
-              { name: "Bash" },
+              { name: "Linux / Bash / Neovim" },
+              { name: "CMake / ONNX / WASM" },
               { name: "GitHub" },
             ]}
           />

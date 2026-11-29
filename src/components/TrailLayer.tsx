@@ -16,7 +16,8 @@ export default function TrailLayer() {
 
   useEffect(() => {
     if (isReducedMotion()) return;
-    setEnabled(true);
+    const raf = window.requestAnimationFrame(() => setEnabled(true));
+    return () => window.cancelAnimationFrame(raf);
   }, []);
 
   useEffect(() => {

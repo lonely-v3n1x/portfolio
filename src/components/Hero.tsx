@@ -282,7 +282,7 @@ export default function Hero() {
               Accra, Ghana
             </p>
             <p className="hero__role" data-hero-reveal>
-              Frontend / Motion
+              Full-Stack / Systems
             </p>
             {moodLabel ? (
               <p className="hero__mood" data-hero-reveal>
@@ -296,7 +296,7 @@ export default function Hero() {
           </h1>
 
           <p className="hero__tagline" data-hero-reveal>
-            I engineer and animate the web — <em>interfaces with weight, motion and intent.</em>
+            I engineer web apps and native systems — <em>interfaces with weight, motion and intent.</em>
           </p>
 
           <div className="hero__actions">
@@ -305,7 +305,7 @@ export default function Hero() {
                 className="hero__btn hero__btn--solid"
                 data-hero-reveal
                 data-ripple
-                href="#work"
+                href="#quests"
               >
                 See the work
               </a>
@@ -318,7 +318,7 @@ export default function Hero() {
           </div>
         </div>
 
-        <a className="hero__cue" data-hero-reveal href="#work" aria-label="Scroll to the work section">
+        <a className="hero__cue" data-hero-reveal href="#quests" aria-label="Scroll to the work section">
           <span className="hero__cueTrack">
             <span className="hero__cueDot" />
           </span>

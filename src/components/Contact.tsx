@@ -13,15 +13,6 @@ export function Contact() {
   const headingRef = useRef<HTMLSpanElement>(null);
   const sectionRef = useRef<HTMLElement | null>(null);
 
-  const fallbackProfile: GitHubProfile = {
-    username: "lonely-v3n1x",
-    url: "https://github.com/lonely-v3n1x",
-    bio: "Just a youth from Africa who is extremely interested in Tech",
-    publicRepos: 34,
-    followers: 24,
-    avatarUrl: "https://avatars.githubusercontent.com/u/48265597?v=4",
-  };
-
 // Server-safe: fetch GitHub data on client only, fall back to static vars
   const [profile, setProfile] = useState<GitHubProfile>(staticProfile);
 
@@ -31,7 +22,7 @@ export function Contact() {
         const { profile: fetchedProfile } = await getGitHubData();
         setProfile(fetchedProfile);
       } catch {
-        setProfile(fallbackProfile);
+        setProfile(staticProfile);
       }
     }
     loadProfile();
@@ -181,7 +172,7 @@ export function Contact() {
               color: "color-mix(in srgb, var(--paper) 60%, transparent)",
             }}
           >
-            I&apos;m currently open to frontend development opportunities. Let&apos;s connect!
+            I&apos;m currently open to frontend, full-stack, and systems engineering opportunities. Let&apos;s connect!
           </p>
 
           {/* Back to Top */}

@@ -1,9 +1,11 @@
 const ITEMS = [
+  "Next.js",
+  "Cloudflare Workers",
+  "C99 / C++",
+  "ONNX + WASM",
   "GSAP",
   "React",
-  "Next.js",
-  "Three.js",
-  "ScrollTrigger",
+  "TypeScript",
   "Accra / GH",
   "Open to work",
 ] as const;

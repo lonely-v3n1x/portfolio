@@ -13,12 +13,12 @@ type Skill = {
 };
 
 const SKILLS: readonly Skill[] = [
-  { code: "01", name: "FRONTEND", tools: "React / Next / TS", value: 100 },
-  { code: "02", name: "MOTION", tools: "GSAP / Anime / Three", value: 100 },
-  { code: "03", name: "SYSTEMS", tools: "C / Python", value: 100 },
-  { code: "04", name: "BACKEND", tools: "Python / Node", value: 100 },
-  { code: "05", name: "LINUX", tools: "—", value: 100 },
-  { code: "06", name: "DEVOPS", tools: "Git / CI", value: 100 },
+  { code: "01", name: "FRONTEND", tools: "React / Next.js / TS", value: 95 },
+  { code: "02", name: "MOTION", tools: "GSAP / Anime / Three", value: 90 },
+  { code: "03", name: "SYSTEMS", tools: "C99 / C++17 / AVX2 / WASM", value: 88 },
+  { code: "04", name: "BACKEND", tools: "Cloudflare Workers / D1 / Python", value: 88 },
+  { code: "05", name: "LINUX", tools: "Linux / Bash / Neovim", value: 92 },
+  { code: "06", name: "DEVOPS", tools: "Git / CI / Vitest / Docker", value: 85 },
 ];
 
 const DIM = "color-mix(in srgb, var(--paper) 46%, transparent)";
