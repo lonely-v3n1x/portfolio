@@ -1,1 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#0c0c11"/><rect x="4.5" y="4.5" width="55" height="55" rx="10" fill="none" stroke="#ff3131" stroke-width="2.5"/><text x="31" y="42" font-family="monospace" font-size="26" font-weight="bold" text-anchor="middle" fill="#f3f0e8">YS</text><circle cx="49" cy="15" r="4" fill="#ff3131"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="14" fill="#0c0c11"/>
+  <rect x="3" y="3" width="58" height="58" rx="11" fill="none" stroke="#4357ff" stroke-opacity="0.45" stroke-width="2"/>
+  <rect x="41" y="10.5" width="3.2" height="5" rx="1" fill="#d8ff4f"/>
+  <rect x="46" y="8" width="3.2" height="7.5" rx="1" fill="#4357ff"/>
+  <rect x="51" y="9.5" width="3.2" height="6" rx="1" fill="#ff3131"/>
+  <path d="M12 22 L20.5 35 L29 22 M20.5 35 L20.5 49" fill="none" stroke="#f3f0e8" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M50 26.5 C50 23.2 46.8 21.5 42.5 21.5 C38 21.5 35 23.8 35 27.2 C35 31 38.2 32.6 42.8 34 C47.5 35.5 50.5 37.3 50.5 41.5 C50.5 45.8 47.2 48.5 42.2 48.5 C37.4 48.5 34.4 46.2 34.2 42.8" fill="none" stroke="#d8ff4f" stroke-width="5.2" stroke-linecap="round"/>
+</svg>

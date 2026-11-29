@@ -2,7 +2,6 @@ import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
 import { Archivo_Black, DM_Mono, Space_Grotesk } from "next/font/google";
 import JsonLd from "@/components/JsonLd";
-import Splash from "@/components/Splash";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
@@ -26,22 +25,25 @@ const dmMono = DM_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: `${SITE_NAME} — Frontend Developer`,
+    default: `${SITE_NAME} — Full-Stack & Systems Engineer`,
     template: `%s — ${SITE_NAME}`,
   },
   description:
-    "Yussif Sare, frontend developer from Accra, Ghana. Profile, arsenal, quests, and contact.",
+    "Yussif Sare, full-stack web & systems developer from Accra, Ghana. Next.js, Cloudflare Workers, C99/C++, ONNX Runtime, WebAssembly, and GSAP.",
   keywords: [
     "Yussif Sare",
+    "full-stack developer",
+    "systems engineer",
     "frontend developer",
-    "web developer",
-    "frontend engineer",
     "Accra",
     "Ghana",
     "React",
     "Next.js",
+    "TypeScript",
+    "Cloudflare Workers",
+    "C99",
+    "WebAssembly",
     "GSAP",
-    "motion design",
     "portfolio",
   ],
   authors: [{ name: SITE_NAME, url: SITE_URL }],
@@ -50,9 +52,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     siteName: SITE_NAME,
-    title: `${SITE_NAME} — Frontend Developer`,
+    title: `${SITE_NAME} — Full-Stack & Systems Engineer`,
     description:
-      "Yussif Sare, frontend developer from Accra, Ghana. Profile, arsenal, quests, and contact.",
+      "Yussif Sare, full-stack web & systems developer from Accra, Ghana. Next.js, Cloudflare Workers, C99/C++, ONNX, and WebAssembly.",
     url: SITE_URL,
     locale: "en_US",
     images: [
@@ -60,15 +62,15 @@ export const metadata: Metadata = {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: `${SITE_NAME} — Frontend Developer, Accra Ghana`,
+        alt: `${SITE_NAME} — Full-Stack & Systems Engineer, Accra Ghana`,
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${SITE_NAME} — Frontend Developer`,
+    title: `${SITE_NAME} — Full-Stack & Systems Engineer`,
     description:
-      "Yussif Sare, frontend developer from Accra, Ghana. Profile, arsenal, quests, and contact.",
+      "Yussif Sare, full-stack web & systems developer from Accra, Ghana.",
     images: ["/opengraph-image"],
   },
   robots: {
@@ -94,26 +96,8 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html className={`${archivoBlack.variable} ${spaceGrotesk.variable} ${dmMono.variable}`} lang="en">
       <body>
-        <div
-          id="splash"
-          style={{
-            position: "fixed",
-            inset: 0,
-            zIndex: 2000,
-            display: "flex",
-            alignItems: "center",
-            justifyContent: "center",
-            background: "#0c0c11",
-            color: "#d8ff4f",
-            fontFamily: "monospace",
-            fontSize: "1.5rem",
-            letterSpacing: "0.1em",
-          }}
-        >
-          YS
-        </div>
+        <div className="scroll-progress" aria-hidden="true" />
         {children}
-        <Splash />
         <JsonLd />
       </body>
     </html>
